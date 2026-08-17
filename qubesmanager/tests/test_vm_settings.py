@@ -464,7 +464,7 @@ def test_101_change_template(settings_fixture):
     settings_window, page, vm_name = settings_fixture
     vm = settings_window.qubesapp.domains[vm_name]
 
-    if vm.is_running() or not hasattr(vm, "template"):
+    if not hasattr(vm, "template"):
         assert not settings_window.template_name.isEnabled()
         return
 
