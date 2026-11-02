@@ -30,8 +30,6 @@ Depends:
   python3-xdg,
   qubes-desktop-linux-common (>= 4.4.0),
   qubes-artwork,
-  pmount,
-  cryptsetup,
   wmctrl,
   ${python3:Depends},
   ${misc:Depends}
