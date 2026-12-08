@@ -706,6 +706,11 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>ManagerUtils</name>
         <message>
+            <location filename="../utils.py" line="166" />
+            <source>Failed to start qube</source>
+            <translation>הפעלת ה-qube נכשלה</translation>
+        </message>
+        <message>
             <location filename="../utils.py" line="212" />
             <location filename="../utils.py" line="175" />
             <source> (current)</source>

@@ -163,7 +163,7 @@ def start_from_cdrom(vm, cdrom):
     try:
         admin_utils.start_expert(domain=vm, drive="cdrom:" + cdrom)
     except (exc.QubesException, OSError, ValueError) as ex:
-        return str(ex) or translate("Failed to start qube")
+        return str(ex) or translate("ManagerUtils", "Failed to start qube")
     return None
 
 
