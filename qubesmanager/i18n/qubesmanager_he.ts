@@ -58,6 +58,11 @@
         </message>
         <message>
             <location filename="../../ui/backupdlg.ui" line="0" />
+            <source>Compression makes the backup smaller. Keep the default unless you have a reason to change it.</source>
+            <translation>דחיסה מקטינה את הגיבוי. כדאי להשאיר את ברירת המחדל, אלא אם יש סיבה לשנות.</translation>
+        </message>
+        <message>
+            <location filename="../../ui/backupdlg.ui" line="0" />
             <source>Warning: The backup will include metadata of all qubes, regardless of whether they are selected.</source>
             <translation>אזהרה: הגיבוי יכלול את המטא-נתונים של כל ה-qubes, גם אם הם לא נבחרו.</translation>
         </message>
@@ -78,8 +83,23 @@
         </message>
         <message>
             <location filename="../../ui/backupdlg.ui" line="0" />
+            <source>Qube where the backup is saved. To save it to a USB drive, choose the qube the drive is attached to.</source>
+            <translation>ה-qube שבו הגיבוי נשמר. כדי לשמור בכונן USB, יש לבחור את ה-qube שהכונן מחובר אליו.</translation>
+        </message>
+        <message>
+            <location filename="../../ui/backupdlg.ui" line="0" />
             <source>Backup directory or command:</source>
             <translation>תיקיית גיבוי או פקודה:</translation>
+        </message>
+        <message>
+            <location filename="../../ui/backupdlg.ui" line="0" />
+            <source>Directory where the backup file is created, or a command that receives the backup on its input, for example to send it over SSH.</source>
+            <translation>התיקייה שבה נוצר קובץ הגיבוי, או פקודה שמקבלת את הגיבוי כקלט, למשל כדי לשלוח אותו דרך SSH.</translation>
+        </message>
+        <message>
+            <location filename="../../ui/backupdlg.ui" line="0" />
+            <source>Choose a directory in the target qube</source>
+            <translation>בחירת תיקייה ב-qube היעד</translation>
         </message>
         <message>
             <location filename="../../ui/backupdlg.ui" line="0" />
@@ -90,6 +110,11 @@
             <location filename="../../ui/backupdlg.ui" line="0" />
             <source>Save backup profile</source>
             <translation>שמירת פרופיל גיבוי</translation>
+        </message>
+        <message>
+            <location filename="../../ui/backupdlg.ui" line="0" />
+            <source>The backup window will open with the saved settings in the future</source>
+            <translation>בפעמים הבאות חלון הגיבוי ייפתח עם ההגדרות השמורות</translation>
         </message>
         <message>
             <location filename="../../ui/backupdlg.ui" line="0" />
@@ -120,6 +145,11 @@
             <location filename="../../ui/backupdlg.ui" line="0" />
             <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encryption passphrase:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
             <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ביטוי סיסמה להצפנה:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        </message>
+        <message>
+            <location filename="../../ui/backupdlg.ui" line="0" />
+            <source>Show or hide the passphrase</source>
+            <translation>הצגה או הסתרה של משפט הסיסמה</translation>
         </message>
         <message>
             <location filename="../../ui/backupdlg.ui" line="0" />
@@ -179,97 +209,97 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>BackupVMsWindow</name>
         <message>
-            <location filename="../backup.py" line="93" />
+            <location filename="../backup.py" line="94" />
             <source>Backup in progress...</source>
             <translation>גיבוי בתהליך...</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="137" />
+            <location filename="../backup.py" line="138" />
             <source>Default (gzip)</source>
             <translation>ברירת מחדל (gzip)</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="142" />
+            <location filename="../backup.py" line="143" />
             <source>Disabled (uncompressed)</source>
             <translation>מושבת (ללא דחיסה)</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="183" />
+            <location filename="../backup.py" line="184" />
             <source>Qubes Backup VMs</source>
             <translation>גיבוי qubes ב-Qubes</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="222" />
+            <location filename="../backup.py" line="223" />
             <source>Error loading backup profile</source>
             <translation>שגיאה בטעינת פרופיל הגיבוי</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="223" />
+            <location filename="../backup.py" line="224" />
             <source>Unable to load saved backup profile.</source>
             <translation>אי אפשר לטעון את פרופיל הגיבוי השמור.</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="396" />
-            <location filename="../backup.py" line="389" />
-            <location filename="../backup.py" line="383" />
-            <location filename="../backup.py" line="377" />
+            <location filename="../backup.py" line="400" />
+            <location filename="../backup.py" line="393" />
+            <location filename="../backup.py" line="387" />
+            <location filename="../backup.py" line="381" />
             <source>Wait!</source>
             <translation>רגע!</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="378" />
+            <location filename="../backup.py" line="382" />
             <source>Enter backup target location first.</source>
             <translation>יש להזין קודם את מיקום יעד הגיבוי.</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="384" />
+            <location filename="../backup.py" line="388" />
             <source>Selected directory do not exists or not a directory (%s).</source>
             <translation>התיקייה שנבחרה לא קיימת או שהיא לא תיקייה (%s).</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="390" />
+            <location filename="../backup.py" line="394" />
             <source>Enter passphrase for backup encryption/verification first.</source>
             <translation>יש להזין קודם ביטוי סיסמה להצפנה/אימות של הגיבוי.</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="397" />
+            <location filename="../backup.py" line="401" />
             <source>Enter the same passphrase in both fields.</source>
             <translation>יש להזין את אותו ביטוי סיסמה בשני השדות.</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="455" />
-            <location filename="../backup.py" line="453" />
+            <location filename="../backup.py" line="459" />
+            <location filename="../backup.py" line="457" />
             <source>Backup error</source>
             <translation>שגיאת גיבוי</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="493" />
-            <location filename="../backup.py" line="456" />
+            <location filename="../backup.py" line="497" />
+            <location filename="../backup.py" line="460" />
             <source>ERROR: {}</source>
             <translation>שגיאה: {}</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="464" />
+            <location filename="../backup.py" line="468" />
             <source>Backup finished.</source>
             <translation>הגיבוי הסתיים.</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="469" />
+            <location filename="../backup.py" line="473" />
             <source> Please unmount your backup volume and cancel the file selection dialog.</source>
             <translation> יש לנתק את אמצעי האחסון של הגיבוי ולבטל את חלון בחירת הקובץ.</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="492" />
+            <location filename="../backup.py" line="496" />
             <source>Error cancelling backup!</source>
             <translation>שגיאה בביטול הגיבוי!</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="497" />
+            <location filename="../backup.py" line="501" />
             <source>Backup aborted!</source>
             <translation>הגיבוי בוטל!</translation>
         </message>
         <message>
-            <location filename="../backup.py" line="498" />
+            <location filename="../backup.py" line="502" />
             <source>ERROR: Aborted</source>
             <translation>שגיאה: הפעולה בוטלה</translation>
         </message>
@@ -288,13 +318,38 @@ li.checked::marker { content: "\2612"; }
         </message>
         <message>
             <location filename="../../ui/bootfromdevice.ui" line="0" />
+            <source>Boot from a block device of another qube, such as a USB drive</source>
+            <translation>אתחול מהתקן בלוקים של qube אחר, למשל כונן USB</translation>
+        </message>
+        <message>
+            <location filename="../../ui/bootfromdevice.ui" line="0" />
             <source>from existing block device</source>
             <translation>מהתקן בלוק קיים</translation>
         </message>
         <message>
             <location filename="../../ui/bootfromdevice.ui" line="0" />
+            <source>Boot from a disk image file, such as an installer ISO, stored in another qube</source>
+            <translation>אתחול מקובץ תמונת דיסק, למשל ISO של התקנה, שנמצא ב-qube אחר</translation>
+        </message>
+        <message>
+            <location filename="../../ui/bootfromdevice.ui" line="0" />
             <source>from file in qube</source>
             <translation>מקובץ ב-qube</translation>
+        </message>
+        <message>
+            <location filename="../../ui/bootfromdevice.ui" line="0" />
+            <source>Qube that has the file</source>
+            <translation>ה-qube שבו נמצא הקובץ</translation>
+        </message>
+        <message>
+            <location filename="../../ui/bootfromdevice.ui" line="0" />
+            <source>Location of the boot image in the destination qube</source>
+            <translation>המיקום של תמונת האתחול ב-qube היעד</translation>
+        </message>
+        <message>
+            <location filename="../../ui/bootfromdevice.ui" line="0" />
+            <source>Choose the file</source>
+            <translation>בחירת הקובץ</translation>
         </message>
         <message>
             <location filename="../../ui/bootfromdevice.ui" line="0" />
@@ -361,6 +416,11 @@ li.checked::marker { content: "\2612"; }
         </message>
         <message>
             <location filename="../../ui/clonevmdlg.ui" line="0" />
+            <source>Label (icon and border color) of the new qube</source>
+            <translation>התווית (סמל וצבע מסגרת) של ה-qube החדש</translation>
+        </message>
+        <message>
+            <location filename="../../ui/clonevmdlg.ui" line="0" />
             <source>my-cloned-qube</source>
             <translation>my-cloned-qube</translation>
         </message>
@@ -381,6 +441,11 @@ li.checked::marker { content: "\2612"; }
         </message>
         <message>
             <location filename="../../ui/clonevmdlg.ui" line="0" />
+            <source>Where should the storage of the newly created qube be located?</source>
+            <translation>איפה למקם את האחסון של ה-qube החדש?</translation>
+        </message>
+        <message>
+            <location filename="../../ui/clonevmdlg.ui" line="0" />
             <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Caution&lt;/span&gt;: Changing these settings can compromise your system or make the qube unable to boot. Use only if you know what you are doing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
             <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;זהירות&lt;/span&gt;: שינוי ההגדרות האלה עלול לפגוע במערכת או למנוע מה-qube לעלות. יש להשתמש בהן רק אם אתה יודע מה אתה עושה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
@@ -390,27 +455,27 @@ li.checked::marker { content: "\2612"; }
             <translation>מאגר אחסון</translation>
         </message>
         <message>
-            <location filename="../clone_vm.py" line="102" />
+            <location filename="../clone_vm.py" line="103" />
             <source>Incorrect qube name!</source>
             <translation>שם qube לא תקין!</translation>
         </message>
         <message>
-            <location filename="../clone_vm.py" line="103" />
+            <location filename="../clone_vm.py" line="104" />
             <source>A qube with the name &lt;b&gt;{}&lt;/b&gt; already exists in the system!</source>
             <translation>‏qube בשם &lt;b&gt;{}&lt;/b&gt; כבר קיים במערכת!</translation>
         </message>
         <message>
-            <location filename="../clone_vm.py" line="121" />
+            <location filename="../clone_vm.py" line="122" />
             <source>Cloning qube &lt;b&gt;{0}&lt;/b&gt;...</source>
             <translation>משכפל את ה-qube &lt;b&gt;{0}&lt;/b&gt;...</translation>
         </message>
         <message>
-            <location filename="../clone_vm.py" line="148" />
+            <location filename="../clone_vm.py" line="149" />
             <source>Error cloning the qube!</source>
             <translation>שגיאה בשכפול ה-qube!</translation>
         </message>
         <message>
-            <location filename="../clone_vm.py" line="149" />
+            <location filename="../clone_vm.py" line="150" />
             <source>ERROR: {0}</source>
             <translation>שגיאה: {0}</translation>
         </message>
@@ -641,97 +706,97 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>ManagerUtils</name>
         <message>
-            <location filename="../utils.py" line="200" />
-            <location filename="../utils.py" line="163" />
+            <location filename="../utils.py" line="212" />
+            <location filename="../utils.py" line="175" />
             <source> (current)</source>
             <translation> (נוכחי)</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="347" />
-            <location filename="../utils.py" line="341" />
-            <location filename="../utils.py" line="242" />
-            <location filename="../utils.py" line="237" />
+            <location filename="../utils.py" line="359" />
+            <location filename="../utils.py" line="353" />
+            <location filename="../utils.py" line="254" />
+            <location filename="../utils.py" line="249" />
             <source>default ({})</source>
             <translation>ברירת מחדל ({})</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="356" />
-            <location filename="../utils.py" line="295" />
+            <location filename="../utils.py" line="368" />
+            <location filename="../utils.py" line="307" />
             <source>(none)</source>
             <translation>(ללא)</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="354" />
+            <location filename="../utils.py" line="366" />
             <source>default (none)</source>
             <translation>ברירת מחדל (ללא)</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="392" />
+            <location filename="../utils.py" line="404" />
             <source>(provided by qube)</source>
             <translation>(מסופק על ידי ה-qube)</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="414" />
+            <location filename="../utils.py" line="426" />
             <source>red</source>
             <translation>אדום</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="415" />
+            <location filename="../utils.py" line="427" />
             <source>orange</source>
             <translation>כתום</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="416" />
+            <location filename="../utils.py" line="428" />
             <source>yellow</source>
             <translation>צהוב</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="417" />
+            <location filename="../utils.py" line="429" />
             <source>green</source>
             <translation>ירוק</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="418" />
+            <location filename="../utils.py" line="430" />
             <source>gray</source>
             <translation>אפור</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="419" />
+            <location filename="../utils.py" line="431" />
             <source>blue</source>
             <translation>כחול</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="420" />
+            <location filename="../utils.py" line="432" />
             <source>purple</source>
             <translation>סגול</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="421" />
+            <location filename="../utils.py" line="433" />
             <source>black</source>
             <translation>שחור</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="500" />
+            <location filename="../utils.py" line="512" />
             <source>Unexpected characters in path.</source>
             <translation>תווים לא צפויים בנתיב.</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="511" />
+            <location filename="../utils.py" line="523" />
             <source>- Global property &lt;b&gt;{}&lt;/b&gt; &lt;br&gt;</source>
             <translation>- מאפיין כללי &lt;b&gt;{}&lt;/b&gt; &lt;br&gt;</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="514" />
+            <location filename="../utils.py" line="526" />
             <source>- &lt;b&gt;{0}&lt;/b&gt; for qube &lt;b&gt;{1}&lt;/b&gt; &lt;br&gt;</source>
             <translation>‏- &lt;b&gt;{0}&lt;/b&gt; עבור ה-qube &lt;b&gt;{1}&lt;/b&gt; &lt;br&gt;</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="548" />
+            <location filename="../utils.py" line="560" />
             <source>Houston, we have a problem...</source>
             <translation>יוסטון, יש לנו בעיה...</translation>
         </message>
         <message>
-            <location filename="../utils.py" line="550" />
+            <location filename="../utils.py" line="562" />
             <source>Whoops. A critical error has occurred. This is most likely a bug in Qubes Manager.&lt;br&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;{0}&lt;/i&gt;&lt;/b&gt;&lt;br/&gt;at line &lt;b&gt;{1}&lt;/b&gt;&lt;br/&gt;of file {2}.&lt;br/&gt;&lt;br/&gt;</source>
             <translation>אופס. קרתה שגיאה קריטית. סביר להניח שזה באג במנהל ה-qubes.&lt;br&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;{0}&lt;/i&gt;&lt;/b&gt;&lt;br/&gt;בשורה &lt;b&gt;{1}&lt;/b&gt;&lt;br/&gt;בקובץ {2}.&lt;br/&gt;&lt;br/&gt;</translation>
         </message>
@@ -837,43 +902,43 @@ li.checked::marker { content: "\2612"; }
             <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;אזהרה&lt;/span&gt;: התעבורה מסוננת לפי כתובת IP. ייתכן ששמות דומיין לא יעבדו באופן אמין עבור שרתים שמקבלים כתובות IP שונות בזמנים שונים בגלל איזון עומסים מבוסס DNS.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="45" />
+            <location filename="../firewall.py" line="47" />
             <source>Comments may only contain ASCII letters, digits, spaces, and these characters: : ; , . / - _ [ ]</source>
             <translation>הערות יכולות להכיל רק אותיות ASCII, ספרות, רווחים והתווים האלה: : ; , . / - _ [ ]</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="70" />
+            <location filename="../firewall.py" line="72" />
             <source>Invalid comment</source>
             <translation>הערה לא תקינה</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="84" />
+            <location filename="../firewall.py" line="86" />
             <source>Invalid address</source>
             <translation>כתובת לא תקינה</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="85" />
+            <location filename="../firewall.py" line="87" />
             <source>Address '{0}' is invalid.</source>
             <translation>הכתובת '{0}' לא תקינה.</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="118" />
-            <location filename="../firewall.py" line="99" />
+            <location filename="../firewall.py" line="120" />
+            <location filename="../firewall.py" line="101" />
             <source>Invalid port or service</source>
             <translation>פורט או שירות לא תקינים</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="100" />
+            <location filename="../firewall.py" line="102" />
             <source>Port number or service '{0}' is invalid.</source>
             <translation>מספר הפורט או השירות '{0}' לא תקינים.</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="139" />
+            <location filename="../firewall.py" line="141" />
             <source>Firewall rule</source>
             <translation>כלל חומת אש</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="140" />
+            <location filename="../firewall.py" line="142" />
             <source>You need to fill service name/port for TCP/UDP rule</source>
             <translation>יש למלא שם שירות/פורט עבור כלל TCP/UDP</translation>
         </message>
@@ -881,7 +946,7 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>QGuiApplication</name>
         <message>
-            <location filename="../utils.py" line="573" />
+            <location filename="../utils.py" line="599" />
             <source>QT_LAYOUT_DIRECTION</source>
             <translation>RTL</translation>
         </message>
@@ -889,57 +954,57 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>QubesFirewallRulesModel</name>
         <message>
-            <location filename="../firewall.py" line="204" />
+            <location filename="../firewall.py" line="206" />
             <source>Address</source>
             <translation>כתובת</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="205" />
+            <location filename="../firewall.py" line="207" />
             <source>Port/Service</source>
             <translation>יציאה/שירות</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="206" />
+            <location filename="../firewall.py" line="208" />
             <source>Protocol</source>
             <translation>פרוטוקול</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="207" />
+            <location filename="../firewall.py" line="209" />
             <source>Comment</source>
             <translation>הערה</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="302" />
+            <location filename="../firewall.py" line="304" />
             <source>At least one rule must exist.</source>
             <translation>חייב להיות לפחות כלל אחד.</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="309" />
+            <location filename="../firewall.py" line="311" />
             <source>Last rule must be either drop all or accept all.</source>
             <translation>הכלל האחרון חייב להיות חסימת הכול או אישור הכול.</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="326" />
+            <location filename="../firewall.py" line="328" />
             <source>Rule type unknown!</source>
             <translation>סוג כלל לא ידוע!</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="334" />
+            <location filename="../firewall.py" line="336" />
             <source>No blacklist support.</source>
             <translation>אין תמיכה ברשימה שחורה.</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="341" />
+            <location filename="../firewall.py" line="343" />
             <source>it does not add up.</source>
             <translation>זה לא מסתדר.</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="346" />
+            <location filename="../firewall.py" line="348" />
             <source>ICMP must be allowed.</source>
             <translation>חובה לאפשר ICMP.</translation>
         </message>
         <message>
-            <location filename="../firewall.py" line="349" />
+            <location filename="../firewall.py" line="351" />
             <source>DNS must be allowed</source>
             <translation>חובה לאפשר DNS</translation>
         </message>
@@ -947,78 +1012,179 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>QubesTableModel</name>
         <message>
-            <location filename="../qube_manager.py" line="463" />
-            <source>Label</source>
-            <translation>תווית</translation>
+            <location filename="../qube_manager.py" line="440" />
+            <source>Qube type and label color</source>
+            <translation>סוג ה-qube וצבע התווית</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="464" />
-            <source>Name</source>
-            <translation>שם</translation>
+            <location filename="../qube_manager.py" line="441" />
+            <source>Power state and update status</source>
+            <translation>מצב הפעלה ומצב עדכונים</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="443" />
+            <source>Template the qube is based on, or the qube's type if it has no template</source>
+            <translation>התבנית שה-qube מבוסס עליה, או סוג ה-qube אם אין לו תבנית</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="447" />
+            <source>Qube that provides network access</source>
+            <translation>ה-qube שמספק גישה לרשת</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="449" />
+            <source>Disk space used by the qube</source>
+            <translation>שטח הדיסק שה-qube משתמש בו</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="451" />
+            <source>Internal qubes are hidden from most Qubes tools</source>
+            <translation>‏qubes פנימיים מוסתרים מרוב הכלים של Qubes</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="453" />
+            <source>IP address of the qube</source>
+            <translation>כתובת ה-IP של ה-qube</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="455" />
+            <source>Include the qube in backups by default</source>
+            <translation>לכלול את ה-qube בגיבויים כברירת מחדל</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="457" />
+            <source>Date of the last backup that included the qube</source>
+            <translation>התאריך של הגיבוי האחרון שכלל את ה-qube</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="459" />
+            <source>Disposable template used when the qube opens a disposable</source>
+            <translation>התבנית ל-qubes זמניים שמשמשת כשה-qube פותח qube זמני</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="462" />
+            <source>Whether the qube can be used as a disposable template</source>
+            <translation>האם אפשר להשתמש ב-qube כתבנית ל-qubes זמניים</translation>
         </message>
         <message>
             <location filename="../qube_manager.py" line="465" />
-            <source>State</source>
-            <translation>מצב</translation>
+            <source>Virtualization mode: PVH, HVM or PV</source>
+            <translation>מצב וירטואליזציה: PVH,‏ HVM או PV</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="466" />
+            <location filename="../qube_manager.py" line="470" />
+            <source>App qube</source>
+            <translation>‏qube יישומים</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="507" />
+            <location filename="../qube_manager.py" line="471" />
             <source>Template</source>
             <translation>תבנית</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="467" />
+            <location filename="../qube_manager.py" line="472" />
+            <source>Disposable</source>
+            <translation>‏qube זמני</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="473" />
+            <source>Standalone qube</source>
+            <translation>‏qube עצמאי</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="474" />
+            <source>Service qube</source>
+            <translation>‏qube שירות</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="475" />
+            <source>Admin qube</source>
+            <translation>‏qube ניהול</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="476" />
+            <source>Remote qube</source>
+            <translation>‏qube מרוחק</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="504" />
+            <source>Label</source>
+            <translation>תווית</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="505" />
+            <source>Name</source>
+            <translation>שם</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="506" />
+            <source>State</source>
+            <translation>מצב</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="508" />
             <source>NetVM</source>
             <translation>‏qube רשת</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="468" />
+            <location filename="../qube_manager.py" line="509" />
             <source>Disk Usage</source>
             <translation>שימוש בדיסק</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="469" />
+            <location filename="../qube_manager.py" line="510" />
             <source>Internal</source>
             <translation>פנימי</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="470" />
+            <location filename="../qube_manager.py" line="511" />
             <source>IP Address</source>
             <translation>כתובת IP</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="471" />
+            <location filename="../qube_manager.py" line="512" />
             <source>Backup</source>
             <translation>גיבוי</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="472" />
+            <location filename="../qube_manager.py" line="513" />
             <source>Last backup</source>
             <translation>גיבוי אחרון</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="473" />
+            <location filename="../qube_manager.py" line="514" />
             <source>Default DispVM</source>
             <translation>‏qube זמני ברירת מחדל</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="474" />
+            <location filename="../qube_manager.py" line="515" />
             <source>Is DVM Template</source>
             <translation>תבנית ל-qubes זמניים</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="475" />
+            <location filename="../qube_manager.py" line="516" />
             <source>Virt Mode</source>
             <translation>מצב וירטואליזציה</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="512" />
+            <location filename="../qube_manager.py" line="521" />
+            <source>Disposable template</source>
+            <translation>תבנית ל-qubes זמניים</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="528" />
+            <source>Label: {}</source>
+            <translation>תווית: {}</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="565" />
             <source>Yes (preloaded)</source>
             <translation>כן (נטען מראש)</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="523" />
-            <location filename="../qube_manager.py" line="514" />
+            <location filename="../qube_manager.py" line="576" />
+            <location filename="../qube_manager.py" line="567" />
             <source>Yes</source>
             <translation>כן</translation>
         </message>
@@ -1026,57 +1192,57 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>QvmTemplateWindow</name>
         <message>
-            <location filename="../qvm_template_gui.py" line="772" />
+            <location filename="../qvm_template_gui.py" line="755" />
             <source>Are you sure you want to remove template &lt;b&gt;{}&lt;/b&gt;?</source>
             <translation>האם להסיר את התבנית &lt;b&gt;{}&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="775" />
+            <location filename="../qvm_template_gui.py" line="758" />
             <source>Uninstall </source>
             <translation>הסרה </translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="777" />
+            <location filename="../qvm_template_gui.py" line="760" />
             <source>Uninstalling template...</source>
             <translation>מסיר את התבנית...</translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="782" />
+            <location filename="../qvm_template_gui.py" line="765" />
             <source>Are you sure you want to install template &lt;b&gt;{}&lt;/b&gt;?</source>
             <translation>האם להתקין את התבנית &lt;b&gt;{}&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="785" />
+            <location filename="../qvm_template_gui.py" line="768" />
             <source>Install </source>
             <translation>התקנה </translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="791" />
+            <location filename="../qvm_template_gui.py" line="774" />
             <source>Are you sure you want to reinstall template &lt;b&gt;{}&lt;/b&gt;?</source>
             <translation>האם להתקין מחדש את התבנית &lt;b&gt;{}&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="794" />
+            <location filename="../qvm_template_gui.py" line="777" />
             <source>Reinstall </source>
             <translation>התקנה מחדש </translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="800" />
+            <location filename="../qvm_template_gui.py" line="783" />
             <source>Are you sure you want to reinstall and upgrade template &lt;b&gt;{}&lt;/b&gt;?</source>
             <translation>האם להתקין מחדש ולשדרג את התבנית &lt;b&gt;{}&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="804" />
+            <location filename="../qvm_template_gui.py" line="787" />
             <source>Reinstall and upgrade </source>
             <translation>התקנה מחדש ושדרוג </translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="821" />
+            <location filename="../qvm_template_gui.py" line="804" />
             <source>Failed to fetch template list!</source>
             <translation>קבלת רשימת התבניות נכשלה!</translation>
         </message>
         <message>
-            <location filename="../qvm_template_gui.py" line="822" />
+            <location filename="../qvm_template_gui.py" line="805" />
             <source>Failed to fetch template list: 
 </source>
             <translation>קבלת רשימת התבניות נכשלה: 
@@ -1086,12 +1252,12 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>RefreshAppsVMThread</name>
         <message>
-            <location filename="../settings.py" line="129" />
+            <location filename="../settings.py" line="130" />
             <source>Refresh in progress (refreshing applications from {})</source>
             <translation>רענון מתבצע (מרענן יישומים מ-{})</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="145" />
+            <location filename="../settings.py" line="146" />
             <source>Refresh failed!</source>
             <translation>הרענון נכשל!</translation>
         </message>
@@ -1107,18 +1273,18 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>RenameVMThread</name>
         <message>
-            <location filename="../settings.py" line="98" />
+            <location filename="../settings.py" line="99" />
             <source>Warning: rename partially unsuccessful!</source>
             <translation>אזהרה: שינוי השם הצליח חלקית!</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="99" />
+            <location filename="../settings.py" line="100" />
             <source>Some properties could not be changed to the new name. The system has now both {} and {} qubes. To resolve this, please check and change the following properties and remove the qube {} manually.&lt;br&gt;</source>
             <translation>לא היה אפשר לשנות חלק מהמאפיינים לשם החדש. עכשיו יש במערכת גם את ה-qube {} וגם את ה-qube {}. כדי לפתור את זה, יש לבדוק ולשנות את המאפיינים הבאים ולהסיר את ה-qube {} ידנית.&lt;br&gt;</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="112" />
-            <location filename="../settings.py" line="110" />
+            <location filename="../settings.py" line="113" />
+            <location filename="../settings.py" line="111" />
             <source>Rename error!</source>
             <translation>שגיאה בשינוי השם!</translation>
         </message>
@@ -1261,27 +1427,27 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>RestoreVMsWindow</name>
         <message>
-            <location filename="../restore.py" line="152" />
+            <location filename="../restore.py" line="153" />
             <source>Qubes Restore VMs</source>
             <translation>שחזור qubes ב-Qubes</translation>
         </message>
         <message>
-            <location filename="../restore.py" line="205" />
+            <location filename="../restore.py" line="206" />
             <source>Restore error!</source>
             <translation>שגיאת שחזור!</translation>
         </message>
         <message>
-            <location filename="../restore.py" line="266" />
+            <location filename="../restore.py" line="272" />
             <source>Restore qubes</source>
             <translation>שחזור qubes</translation>
         </message>
         <message>
-            <location filename="../restore.py" line="272" />
+            <location filename="../restore.py" line="278" />
             <source>Please unmount your backup volume and cancel the file selection dialog.</source>
             <translation>יש לנתק את אמצעי האחסון של הגיבוי ולבטל את חלון בחירת הקובץ.</translation>
         </message>
         <message>
-            <location filename="../restore.py" line="306" />
+            <location filename="../restore.py" line="314" />
             <source>Aborting the operation...</source>
             <translation>מבטל את הפעולה...</translation>
         </message>
@@ -1289,7 +1455,13 @@ li.checked::marker { content: "\2612"; }
     <context>
         <name>RunCommandThread</name>
         <message>
-            <location filename="../qube_manager.py" line="752" />
+            <location filename="../qube_manager.py" line="811" />
+            <source>Cannot run command due to qrexec policy</source>
+            <translation>אי אפשר להריץ את הפקודה בגלל כללי ההרשאות של qrexec</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="815" />
+            <location filename="../qube_manager.py" line="813" />
             <source>Error while running command!</source>
             <translation>שגיאה בהרצת הפקודה!</translation>
         </message>
@@ -2036,7 +2208,7 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>TemplateManager</name>
         <message>
-            <location filename="../template_manager.py" line="394" />
+            <location filename="../template_manager.py" line="396" />
             <source>qube is running</source>
             <translation>ה-qube פועל</translation>
         </message>
@@ -2054,42 +2226,42 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
             <translation>סגירה</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="83" />
+            <location filename="../template_manager.py" line="85" />
             <source>Template Switcher</source>
             <translation>החלפת תבניות</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="91" />
+            <location filename="../template_manager.py" line="93" />
             <source>(select template)</source>
             <translation>(בחירת תבנית)</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="110" />
+            <location filename="../template_manager.py" line="112" />
             <source>Qube</source>
             <translation>Qube</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="110" />
+            <location filename="../template_manager.py" line="112" />
             <source>Current</source>
             <translation>נוכחית</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="110" />
+            <location filename="../template_manager.py" line="112" />
             <source>New</source>
             <translation>חדשה</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="252" />
+            <location filename="../template_manager.py" line="254" />
             <source>Changing templates...</source>
             <translation>מחליף תבניות...</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="275" />
+            <location filename="../template_manager.py" line="277" />
             <source>Errors encountered!</source>
             <translation>אירעו שגיאות!</translation>
         </message>
         <message>
-            <location filename="../template_manager.py" line="276" />
+            <location filename="../template_manager.py" line="278" />
             <source>Errors encountered on template change in the following qubes: &lt;br&gt; {}.</source>
             <translation>אירעו שגיאות בהחלפת התבנית ב-qubes הבאים: &lt;br&gt; {}.</translation>
         </message>
@@ -2097,7 +2269,7 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>UpdateVMsThread</name>
         <message>
-            <location filename="../qube_manager.py" line="738" />
+            <location filename="../qube_manager.py" line="798" />
             <source>Error on qube update!</source>
             <translation>שגיאה בעדכון ה-qube!</translation>
         </message>
@@ -2105,12 +2277,12 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>VMBootFromDeviceWindow</name>
         <message>
-            <location filename="../bootfromdevice.py" line="59" />
+            <location filename="../bootfromdevice.py" line="58" />
             <source>Error!</source>
             <translation>שגיאה!</translation>
         </message>
         <message>
-            <location filename="../bootfromdevice.py" line="67" />
+            <location filename="../bootfromdevice.py" line="66" />
             <source>Boot {vm} from device</source>
             <translation>אתחול {vm} מהתקן</translation>
         </message>
@@ -2164,288 +2336,294 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>VMSettingsWindow</name>
         <message>
-            <location filename="../settings.py" line="193" />
+            <location filename="../settings.py" line="194" />
             <source>Settings: {vm}</source>
             <translation>הגדרות: {vm}</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="285" />
+            <location filename="../settings.py" line="287" />
             <source>All available applications</source>
             <translation>כל היישומים הזמינים</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="286" />
+            <location filename="../settings.py" line="288" />
             <source>Applications shown in App Menu</source>
             <translation>יישומים שמוצגים בתפריט היישומים</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="327" />
+            <location filename="../settings.py" line="329" />
             <source>Qube Settings</source>
             <translation>הגדרות qube</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="349" />
+            <location filename="../settings.py" line="351" />
             <source>No finished thread found</source>
             <translation>לא נמצא תהליך שהסתיים</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="369" />
+            <location filename="../settings.py" line="371" />
             <source>Error while changing settings for {0}!</source>
             <translation>שגיאה בשינוי ההגדרות של {0}!</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="370" />
+            <location filename="../settings.py" line="1416" />
+            <location filename="../settings.py" line="372" />
             <source>ERROR: {0}</source>
             <translation>שגיאה: {0}</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="402" />
+            <location filename="../settings.py" line="405" />
             <source>Basic tab:</source>
             <translation>לשונית בסיסי:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="405" />
+            <location filename="../settings.py" line="408" />
             <source>Advanced tab:</source>
             <translation>לשונית מתקדם:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="408" />
+            <location filename="../settings.py" line="411" />
             <source>Devices tab:</source>
             <translation>לשונית התקנים:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="411" />
+            <location filename="../settings.py" line="414" />
             <source>Sevices tab:</source>
             <translation>לשונית שירותים:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="414" />
+            <location filename="../settings.py" line="417" />
             <source>Notes tab:</source>
             <translation>לשונית הערות:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="416" />
+            <location filename="../settings.py" line="419" />
             <source>Error while saving changes: </source>
             <translation>שגיאה בשמירת השינויים: </translation>
         </message>
         <message>
-            <location filename="../settings.py" line="433" />
-            <location filename="../settings.py" line="431" />
+            <location filename="../settings.py" line="436" />
+            <location filename="../settings.py" line="434" />
             <source>Firewall tab:</source>
             <translation>לשונית חומת אש:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="441" />
-            <location filename="../settings.py" line="439" />
+            <location filename="../settings.py" line="444" />
+            <location filename="../settings.py" line="442" />
             <source>Applications tab:</source>
             <translation>לשונית יישומים:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="522" />
+            <location filename="../settings.py" line="525" />
             <source>Delete qube (cannot delete a running qube)</source>
             <translation>מחיקת ה-qube (אי אפשר למחוק qube פועל)</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="605" />
+            <location filename="../settings.py" line="608" />
             <source>Shut down when idle (unavailable: package qubes-app-shutdown-idle missing in the template)</source>
             <translation>כיבוי בזמן חוסר פעילות (לא זמין: החבילה qubes-app-shutdown-idle חסרה בתבנית)</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="610" />
+            <location filename="../settings.py" line="613" />
             <source>Shut down when idle (unavailable: package qubes-app-shutdown-idle missing in the qube)</source>
             <translation>כיבוי בזמן חוסר פעילות (לא זמין: החבילה qubes-app-shutdown-idle חסרה ב-qube)</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="634" />
+            <location filename="../settings.py" line="637" />
             <source>AppVM</source>
             <translation>qube יישומים</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="635" />
+            <location filename="../settings.py" line="638" />
             <source>TemplateVM</source>
             <translation>תבנית</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="636" />
+            <location filename="../settings.py" line="639" />
             <source>StandaloneVM</source>
             <translation>qube עצמאי</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="637" />
+            <location filename="../settings.py" line="640" />
             <source>DispVM</source>
             <translation>qube זמני</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="638" />
+            <location filename="../settings.py" line="641" />
             <source>AdminVM</source>
             <translation>qube ניהול</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="644" />
+            <location filename="../settings.py" line="647" />
             <source>Yes</source>
             <translation>כן</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="646" />
+            <location filename="../settings.py" line="649" />
             <source>No</source>
             <translation>לא</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="652" />
+            <location filename="../settings.py" line="655" />
             <source>none</source>
             <translation>ללא</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="692" />
+            <location filename="../settings.py" line="695" />
             <source>To change system storage size, change properties of the underlying template.</source>
             <translation>כדי לשנות את גודל אחסון המערכת, יש לשנות את המאפיינים של התבנית שעליה הוא מבוסס.</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="733" />
+            <location filename="../settings.py" line="736" />
             <source>Qube Start Confirmation</source>
             <translation>אישור הפעלת qube</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="734" />
+            <location filename="../settings.py" line="737" />
             <source>&lt;br&gt;Can not change netvm of a running qubeto a halted Qube.&lt;br&gt;Do you want to start the Qube &lt;b&gt;'{0}'&lt;/b&gt;?</source>
             <translation>&lt;br&gt;אי אפשר לשנות את qube הרשת של qube פועל ל-qube כבוי.&lt;br&gt;להפעיל את ה-qube &lt;b&gt;'{0}'&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="900" />
-            <location filename="../settings.py" line="844" />
-            <location filename="../settings.py" line="815" />
+            <location filename="../settings.py" line="903" />
+            <location filename="../settings.py" line="847" />
+            <location filename="../settings.py" line="818" />
             <source>Warning!</source>
             <translation>אזהרה!</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="816" />
+            <location filename="../settings.py" line="819" />
             <source>Max memory can not be less than initial memory.&lt;br&gt;Setting max memory to equal initial memory.</source>
             <translation>הזיכרון המרבי לא יכול להיות קטן מהזיכרון ההתחלתי.&lt;br&gt;הזיכרון המרבי יוגדר שווה לזיכרון ההתחלתי.</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="845" />
+            <location filename="../settings.py" line="848" />
             <source>Connecting a TemplateVM directly to a network is highly discouraged! &lt;br&gt; &lt;small&gt;You are breaking a basic part of Qubes security and there is probably no real need to do so. Continue at your own risk.&lt;/small&gt;</source>
             <translation>לא מומלץ בכלל לחבר תבנית ישירות לרשת! &lt;br&gt; &lt;small&gt;זה פוגע בחלק בסיסי של האבטחה ב-Qubes, וכנראה אין בזה צורך אמיתי. המשך הוא על אחריותך בלבד.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="901" />
+            <location filename="../settings.py" line="904" />
             <source>Anonymous qubes must be connected to an anonymous gateway to ensure privacy and anonymity. By changing the net qube to a gateway that does not provide anonymity, your IP address will be leaked on the Internet. Continue at your own risk.</source>
             <translation>‏qubes אנונימיים חייבים להיות מחוברים לשער אנונימי כדי להבטיח פרטיות ואנונימיות. אם תשנה את qube הרשת לשער שלא מספק אנונימיות, כתובת ה-IP שלך תיחשף באינטרנט. המשך הוא על אחריותך בלבד.</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="923" />
+            <location filename="../settings.py" line="926" />
             <source>Qube cannot be renamed!</source>
             <translation>אי אפשר לשנות את שם ה-qube!</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="924" />
+            <location filename="../settings.py" line="927" />
             <source>The following qubes using this qube as a template are running: &lt;br&gt; {}. &lt;br&gt; In order to rename this qube, you must first shut them down.</source>
             <translation>ה-qubes הבאים, שמשתמשים ב-qube הזה כתבנית, פועלים: &lt;br&gt; {}. &lt;br&gt; כדי לשנות את שם ה-qube הזה, יש לכבות אותם קודם.</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="934" />
+            <location filename="../settings.py" line="937" />
             <source>Rename qube</source>
             <translation>שינוי שם ה-qube</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="935" />
+            <location filename="../settings.py" line="938" />
             <source>New name: (WARNING: all other changes will be discarded)</source>
             <translation>שם חדש: (אזהרה: כל שאר השינויים יבוטלו)</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="945" />
+            <location filename="../settings.py" line="948" />
             <source>Renaming Qube...</source>
             <translation>משנה את שם ה-qube...</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="962" />
+            <location filename="../settings.py" line="965" />
             <source>Qube cannot be removed!</source>
             <translation>אי אפשר להסיר את ה-qube!</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="963" />
+            <location filename="../settings.py" line="966" />
             <source>This qube cannot be removed. It is used as: &lt;br&gt; {} &lt;small&gt;If you want to  remove this qube, you should remove or change settings of each qube or setting that uses it.&lt;/small&gt;</source>
             <translation>אי אפשר להסיר את ה-qube הזה. הוא משמש כ: &lt;br&gt; {} &lt;small&gt;כדי להסיר את ה-qube הזה, יש להסיר או לשנות את ההגדרות של כל qube או הגדרה שמשתמשים בו.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="975" />
+            <location filename="../settings.py" line="978" />
             <source>Delete qube</source>
             <translation>מחיקת ה-qube</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="976" />
+            <location filename="../settings.py" line="979" />
             <source>Are you absolutely sure you want to delete this qube? &lt;br/&gt; All qube settings and data will be irrevocably deleted. &lt;br/&gt; If you are sure, please enter this qube's name below.</source>
             <translation>האם אתה בטוח לגמרי שברצונך למחוק את ה-qube הזה? &lt;br/&gt; כל ההגדרות והנתונים של ה-qube יימחקו לצמיתות. &lt;br/&gt; אם אתה בטוח, יש להקליד את שם ה-qube למטה.</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="990" />
+            <location filename="../settings.py" line="993" />
             <source>Deleting Qube...</source>
             <translation>מוחק את ה-qube...</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1002" />
+            <location filename="../settings.py" line="1005" />
             <source>Removal cancelled</source>
             <translation>ההסרה בוטלה</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1003" />
+            <location filename="../settings.py" line="1006" />
             <source>The qube will not be removed.</source>
             <translation>ה-qube לא יוסר.</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1173" />
+            <location filename="../settings.py" line="1178" />
             <source>Cannot change this setting while this qube is used as a NetVM by the following qubes:
 </source>
             <translation>אי אפשר לשנות את ההגדרה הזו כל עוד ה-qube משמש כ-qube רשת של ה-qubes הבאים:
 </translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1237" />
+            <location filename="../settings.py" line="1242" />
             <source>Failed to set seamless mode</source>
             <translation>הגדרת מצב חלק נכשלה</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1250" />
+            <location filename="../settings.py" line="1255" />
             <source>Failed to set fullscreen mode</source>
             <translation>הגדרת מצב מסך מלא נכשלה</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1541" />
+            <location filename="../settings.py" line="1415" />
+            <source>Error starting Qube!</source>
+            <translation>שגיאה בהפעלת ה-qube!</translation>
+        </message>
+        <message>
+            <location filename="../settings.py" line="1550" />
             <source>Available devices</source>
             <translation>התקנים זמינים</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1542" />
+            <location filename="../settings.py" line="1551" />
             <source>Devices always connected to this qube</source>
             <translation>התקנים שמחוברים תמיד ל-qube הזה</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1770" />
+            <location filename="../settings.py" line="1779" />
             <source>Refresh in progress...</source>
             <translation>מרענן...</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1781" />
+            <location filename="../settings.py" line="1790" />
             <source>Refresh applications</source>
             <translation>רענון היישומים</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1866" />
+            <location filename="../settings.py" line="1875" />
             <source>(custom...)</source>
             <translation>(מותאם אישית...)</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1902" />
+            <location filename="../settings.py" line="1911" />
             <source>Custom service name</source>
             <translation>שם שירות מותאם אישית</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1903" />
+            <location filename="../settings.py" line="1912" />
             <source>Name of the service:</source>
             <translation>שם השירות:</translation>
         </message>
         <message>
-            <location filename="../settings.py" line="1911" />
+            <location filename="../settings.py" line="1920" />
             <source>Service already on the list!</source>
             <translation>השירות כבר ברשימה!</translation>
         </message>
@@ -2453,8 +2631,8 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>VmManagerWindow</name>
         <message>
-            <location filename="../qube_manager.py" line="1205" />
-            <location filename="../qube_manager.py" line="1150" />
+            <location filename="../qube_manager.py" line="1268" />
+            <location filename="../qube_manager.py" line="1213" />
             <location filename="../../ui/qubemanager.ui" line="0" />
             <source>Qube Manager</source>
             <translation>מנהל ה-qubes</translation>
@@ -2892,227 +3070,239 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
             <translation>End</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="883" />
+            <location filename="../qube_manager.py" line="946" />
             <source>Show internal qubes</source>
             <translation>הצגת qubes פנימיים</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="921" />
+            <location filename="../qube_manager.py" line="984" />
             <source>Manager settings unreadable</source>
             <translation>אי אפשר לקרוא את הגדרות המנהל</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1007" />
+            <location filename="../qube_manager.py" line="1070" />
             <source>Template Change Confirmation</source>
             <translation>אישור החלפת תבנית</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1008" />
+            <location filename="../qube_manager.py" line="1071" />
             <source>Do you want to change '{0}'&lt;br&gt;to Template &lt;b&gt;'{1}'&lt;/b&gt;?</source>
             <translation>להחליף את התבנית של '{0}'&lt;br&gt;לתבנית &lt;b&gt;'{1}'&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1022" />
+            <location filename="../qube_manager.py" line="1085" />
             <source>{0} template change failed!</source>
             <translation>החלפת התבנית של {0} נכשלה!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1583" />
-            <location filename="../qube_manager.py" line="1046" />
+            <location filename="../qube_manager.py" line="1646" />
+            <location filename="../qube_manager.py" line="1109" />
             <source>Warning!</source>
             <translation>אזהרה!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1047" />
+            <location filename="../qube_manager.py" line="1110" />
             <source>Anonymous qubes must be connected to an anonymous gateway to ensure privacy and anonymity. By changing the net qube to a gateway that does not provide anonymity, your IP address will be leaked on the Internet. Continue at your own risk.</source>
             <translation>‏qubes אנונימיים חייבים להיות מחוברים לשער אנונימי כדי להבטיח פרטיות ואנונימיות. אם תחליף את qube הרשת לשער שלא מספק אנונימיות, כתובת ה-IP שלך תיחשף באינטרנט. ההמשך על אחריותך.</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1056" />
+            <location filename="../qube_manager.py" line="1119" />
             <source>Network Change Confirmation</source>
             <translation>אישור החלפת רשת</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1057" />
+            <location filename="../qube_manager.py" line="1120" />
             <source>Do you want to change '{0}'&lt;br&gt;to Network &lt;b&gt;'{1}'&lt;/b&gt;?</source>
             <translation>להחליף את הרשת של '{0}'&lt;br&gt;לרשת &lt;b&gt;'{1}'&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1067" />
+            <location filename="../qube_manager.py" line="1130" />
             <source>Qube Start Confirmation</source>
             <translation>אישור הפעלת qube</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1068" />
+            <location filename="../qube_manager.py" line="1131" />
             <source>&lt;br&gt;Can not change netvm to a halted Qube.&lt;br&gt;Do you want to start the Qube &lt;b&gt;'{0}'&lt;/b&gt;?</source>
             <translation>&lt;br&gt;אי אפשר להגדיר כ-netvm qube כבוי.&lt;br&gt;להפעיל את ה-qube &lt;b&gt;'{0}'&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1090" />
+            <location filename="../qube_manager.py" line="1153" />
             <source>{0} network change failed!</source>
             <translation>החלפת הרשת של {0} נכשלה!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1147" />
+            <location filename="../qube_manager.py" line="1210" />
             <source>Loading Qube Manager...</source>
             <translation>טוען את מנהל ה-qubes...</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1193" />
+            <location filename="../qube_manager.py" line="1256" />
             <source>None</source>
             <translation>ללא</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1195" />
+            <location filename="../qube_manager.py" line="1258" />
             <source>default ({0})</source>
             <translation>ברירת מחדל ({0})</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1237" />
+            <location filename="../qube_manager.py" line="1300" />
             <source>No finished thread found</source>
             <translation>לא נמצא תהליכון שהסתיים</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1585" />
+            <location filename="../qube_manager.py" line="1648" />
             <source>This qube cannot be removed. It is used as: &lt;br&gt; {} &lt;small&gt;If you want to  remove this qube, you should remove or change settings of each qube or setting that uses it.&lt;/small&gt;</source>
             <translation>אי אפשר להסיר את ה-qube הזה. הוא משמש בתור: &lt;br&gt; {} &lt;small&gt;כדי להסיר את ה-qube הזה, יש להסיר או לשנות את ההגדרות של כל qube או הגדרה שמשתמשים בו.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1595" />
+            <location filename="../qube_manager.py" line="1658" />
             <source>Qube Removal Confirmation</source>
             <translation>אישור הסרת qube</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1596" />
+            <location filename="../qube_manager.py" line="1659" />
             <source>Are you sure you want to remove the Qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt; All data on this Qube's private storage will be lost!&lt;br&gt;&lt;br&gt;Type the name of the Qube (&lt;b&gt;{1}&lt;/b&gt;) below to confirm:</source>
             <translation>להסיר את ה-qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt; כל הנתונים באחסון הפרטי של ה-qube יאבדו!&lt;br&gt;&lt;br&gt;יש להקליד למטה את שם ה-qube (&lt;b&gt;{1}&lt;/b&gt;) לאישור:</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1611" />
+            <location filename="../qube_manager.py" line="1674" />
             <source>Qube removal confirmation failed</source>
             <translation>אישור הסרת ה-qube נכשל</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1612" />
+            <location filename="../qube_manager.py" line="1675" />
             <source>Entered name did not match! Not removing {0}.</source>
             <translation>השם שהוקלד לא תואם! {0} לא יוסר.</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1643" />
-            <source>Error unpausing Qube!</source>
-            <translation>שגיאה בביטול ההשהיה של ה-qube!</translation>
+            <location filename="../qube_manager.py" line="1697" />
+            <source>Cannot clone '{0}'</source>
+            <translation>אי אפשר לשכפל את '{0}'</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1794" />
-            <location filename="../qube_manager.py" line="1759" />
-            <location filename="../qube_manager.py" line="1687" />
-            <location filename="../qube_manager.py" line="1644" />
+            <location filename="../qube_manager.py" line="1868" />
+            <location filename="../qube_manager.py" line="1833" />
+            <location filename="../qube_manager.py" line="1761" />
+            <location filename="../qube_manager.py" line="1749" />
+            <location filename="../qube_manager.py" line="1713" />
+            <location filename="../qube_manager.py" line="1698" />
             <source>ERROR: {0}</source>
             <translation>שגיאה: {0}</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1670" />
+            <location filename="../qube_manager.py" line="1712" />
+            <source>Error unpausing Qube!</source>
+            <translation>שגיאה בביטול ההשהיה של ה-qube!</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="1739" />
             <source>QWT not found</source>
             <translation>‏QWT לא נמצא</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1671" />
+            <location filename="../qube_manager.py" line="1740" />
             <source>'qubes-windows-tools' is not installed in dom0.</source>
             <translation>‏'qubes-windows-tools' לא מותקן ב-dom0.</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1686" />
+            <location filename="../qube_manager.py" line="1748" />
+            <source>Error starting Qube!</source>
+            <translation>שגיאה בהפעלת ה-qube!</translation>
+        </message>
+        <message>
+            <location filename="../qube_manager.py" line="1760" />
             <source>Error pausing Qube!</source>
             <translation>שגיאה בהשהיית ה-qube!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1696" />
+            <location filename="../qube_manager.py" line="1770" />
             <source>Are you sure you want to power down the Qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt;&lt;small&gt;This will shutdown all the running applications within this Qube.&lt;/small&gt;</source>
             <translation>לכבות את ה-qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt;&lt;small&gt;כל היישומים שפועלים ב-qube הזה ייסגרו.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1702" />
+            <location filename="../qube_manager.py" line="1776" />
             <source>Are you sure you want to power down the following Qubes?&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;&lt;br&gt;&lt;small&gt;This will shutdown all the running applications within these Qubes.&lt;/small&gt;</source>
             <translation>לכבות את ה-qubes הבאים?&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;&lt;br&gt;&lt;small&gt;כל היישומים שפועלים ב-qubes האלה ייסגרו.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1733" />
-            <location filename="../qube_manager.py" line="1708" />
+            <location filename="../qube_manager.py" line="1807" />
+            <location filename="../qube_manager.py" line="1782" />
             <source>Qube Shutdown Confirmation</source>
             <translation>אישור כיבוי qube</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1734" />
+            <location filename="../qube_manager.py" line="1808" />
             <source>There are some qubes connected to &lt;b&gt;'{0}'&lt;/b&gt;!&lt;br&gt;&lt;small&gt;Do you want to shutdown: &lt;/small&gt;&lt;b&gt;'{1}'&lt;/b&gt;?</source>
             <translation>יש qubes שמחוברים ל-&lt;b&gt;'{0}'&lt;/b&gt;!&lt;br&gt;&lt;small&gt;לכבות את: &lt;/small&gt;&lt;b&gt;'{1}'&lt;/b&gt;?</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1758" />
+            <location filename="../qube_manager.py" line="1832" />
             <source>Error shutting down Qube!</source>
             <translation>שגיאה בכיבוי ה-qube!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1776" />
+            <location filename="../qube_manager.py" line="1850" />
             <source>Qube Restart Confirmation</source>
             <translation>אישור הפעלה מחדש של qube</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1777" />
+            <location filename="../qube_manager.py" line="1851" />
             <source>Are you sure you want to restart the Qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt;&lt;small&gt;This will shutdown all the running applications within this Qube.&lt;/small&gt;</source>
             <translation>להפעיל מחדש את ה-qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt;&lt;small&gt;כל היישומים שפועלים ב-qube הזה ייסגרו.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1793" />
+            <location filename="../qube_manager.py" line="1867" />
             <source>Error restarting Qube!</source>
             <translation>שגיאה בהפעלה מחדש של ה-qube!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1808" />
+            <location filename="../qube_manager.py" line="1882" />
             <source>Qube &lt;b&gt;'{0}'&lt;/b&gt; is not running. Are you absolutely sure you want to try to kill it?&lt;br&gt;&lt;small&gt;This will end &lt;b&gt;(not shutdown!)&lt;/b&gt; all the running applications within this Qube.&lt;/small&gt;</source>
             <translation>ה-qube &lt;b&gt;'{0}'&lt;/b&gt; לא פועל. בטוח שברצונך לנסות לעצור אותו בכוח?&lt;br&gt;&lt;small&gt;כל היישומים שפועלים ב-qube הזה ייעצרו &lt;b&gt;(בלי כיבוי מסודר!)&lt;/b&gt;.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1814" />
+            <location filename="../qube_manager.py" line="1888" />
             <source>Are you sure you want to kill the Qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt;&lt;small&gt;This will end &lt;b&gt;(not shutdown!)&lt;/b&gt; all the running applications within this Qube.&lt;/small&gt;</source>
             <translation>לעצור בכוח את ה-qube &lt;b&gt;'{0}'&lt;/b&gt;?&lt;br&gt;&lt;small&gt;כל היישומים שפועלים ב-qube הזה ייעצרו &lt;b&gt;(בלי כיבוי מסודר!)&lt;/b&gt;.&lt;/small&gt;</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1820" />
+            <location filename="../qube_manager.py" line="1894" />
             <source>Qube Kill Confirmation</source>
             <translation>אישור עצירה בכוח של qube</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1830" />
+            <location filename="../qube_manager.py" line="1904" />
             <source>Error while killing Qube!</source>
             <translation>שגיאה בעצירה בכוח של ה-qube!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1831" />
+            <location filename="../qube_manager.py" line="1905" />
             <source>&lt;b&gt;An exception occurred while killing {0}.&lt;/b&gt;&lt;br&gt;ERROR: {1}</source>
             <translation>&lt;b&gt;אירעה חריגה בעצירה בכוח של {0}.&lt;/b&gt;&lt;br&gt;שגיאה: {1}</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1846" />
+            <location filename="../qube_manager.py" line="1920" />
             <source>Qube settings unavailable</source>
             <translation>הגדרות ה-qube לא זמינות</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1884" />
+            <location filename="../qube_manager.py" line="1958" />
             <source>Qubes command entry</source>
             <translation>הזנת פקודה ל-Qubes</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="1885" />
+            <location filename="../qube_manager.py" line="1959" />
             <source>Run command in &lt;b&gt;{}&lt;/b&gt;:</source>
             <translation>הרצת פקודה ב-&lt;b&gt;{}&lt;/b&gt;:</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="2029" />
+            <location filename="../qube_manager.py" line="2103" />
             <source>Error</source>
             <translation>שגיאה</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="2030" />
+            <location filename="../qube_manager.py" line="2104" />
             <source>No log files were found for the selected qubes.</source>
             <translation>לא נמצאו קובצי יומן ל-qubes שנבחרו.</translation>
         </message>
@@ -3120,27 +3310,27 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>VmShutdownMonitor</name>
         <message>
-            <location filename="../qube_manager.py" line="656" />
+            <location filename="../qube_manager.py" line="716" />
             <source>Qube Shutdown</source>
             <translation>כיבוי qube</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="657" />
+            <location filename="../qube_manager.py" line="717" />
             <source>The Qube &lt;b&gt;'{0}'&lt;/b&gt; hasn't shutdown within the last {1} seconds, do you want to kill it?&lt;br&gt;</source>
             <translation>ה-qube &lt;b&gt;'{0}'&lt;/b&gt; לא כבה ב-{1} השניות האחרונות. לעצור אותו בכוח?&lt;br&gt;</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="662" />
+            <location filename="../qube_manager.py" line="722" />
             <source>Kill it!</source>
             <translation>עצירה בכוח!</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="664" />
+            <location filename="../qube_manager.py" line="724" />
             <source>Wait another {0} seconds...</source>
             <translation>המתנה {0} שניות נוספות...</translation>
         </message>
         <message>
-            <location filename="../qube_manager.py" line="668" />
+            <location filename="../qube_manager.py" line="728" />
             <source>Don't ask again</source>
             <translation>לא לשאול שוב</translation>
         </message>
@@ -3148,7 +3338,7 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>appname</name>
         <message>
-            <location filename="../clone_vm.py" line="185" />
+            <location filename="../clone_vm.py" line="186" />
             <source>Clone qube</source>
             <translation>שכפול qube</translation>
         </message>
@@ -3164,7 +3354,7 @@ Prohibition rationale is available in qube settings -&gt; Advanced tab</source>
     <context>
         <name>template-manager</name>
         <message>
-            <location filename="../template_manager.py" line="311" />
+            <location filename="../template_manager.py" line="313" />
             <source>Cannot change template on a running VM.</source>
             <translation>אי אפשר לשנות תבנית של qube פועל.</translation>
         </message>
