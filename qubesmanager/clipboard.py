@@ -22,6 +22,7 @@
 import os
 import fcntl
 from math import log
+import time
 
 # pylint: disable=import-error
 from PyQt6.QtWidgets import QApplication, QMessageBox
@@ -29,7 +30,53 @@ from PyQt6.QtCore import QCoreApplication
 
 APPVIEWER_LOCK = "/var/run/qubes/appviewer.lock"
 CLIPBOARD_CONTENTS = "/var/run/qubes/qubes-clipboard.bin"
+CLIPBOARD_IMAGE = CLIPBOARD_CONTENTS + ".image"
 CLIPBOARD_SOURCE = CLIPBOARD_CONTENTS + ".source"
+CLIPBOARD_METADATA = CLIPBOARD_CONTENTS + ".metadata"
+CLIPBOARD_XEVENT = CLIPBOARD_CONTENTS + ".xevent"
+
+MAX_CLIPBOARD_BUFFER_SIZE = 256000
+PROTOCOL_VERSION = 0x00010009
+
+
+def _write_metadata(sent_size, xevent_time):
+    fields = {
+        "xevent_timestamp": int(xevent_time) & 0xFFFFFFFF,
+        "successful": 1,
+        "copy_action": 1,
+        "paste_action": 0,
+        "malformed_request": 0,
+        "oversized_request": 0,
+        "cleared": 0,
+        "qrexec_clipboard": 0,
+        "sent_size": int(sent_size),
+        "buffer_size": MAX_CLIPBOARD_BUFFER_SIZE,
+        "data_type": 0,
+        "image_width": 0,
+        "image_height": 0,
+        "protocol_version_xside": PROTOCOL_VERSION,
+        "protocol_version_vmside": PROTOCOL_VERSION,
+    }
+    lines = ['"vmname":"dom0"']
+    lines += [f'"{key}":{int(value)}' for key, value in fields.items()]
+    with open(CLIPBOARD_METADATA, "w", encoding="ascii") as meta:
+        meta.write("{\n" + ",\n".join(lines) + "\n}\n")
+
+
+def _write_clipboard_files(text_enc):
+    # Matches Xorg GetTimeInMillis() (uint32 CLOCK_MONOTONIC ms).
+    xevent_time = int(time.monotonic() * 1000) & 0xFFFFFFFF
+    with open(CLIPBOARD_CONTENTS, "wb") as contents:
+        contents.write(text_enc)
+    try:
+        os.truncate(CLIPBOARD_IMAGE, 0)
+    except FileNotFoundError:
+        pass
+    with open(CLIPBOARD_XEVENT, "w", encoding="ascii") as timestamp:
+        timestamp.write(f"{xevent_time}\n")
+    _write_metadata(len(text_enc), xevent_time)
+    with open(CLIPBOARD_SOURCE, "w", encoding="ascii") as source:
+        source.write("dom0")
 
 
 def do_dom0_copy():
@@ -37,40 +84,60 @@ def do_dom0_copy():
 
 
 def copy_text_to_qubes_clipboard(text):
-    # inter-appviewer lock
-
-    try:
-        file = os.open(APPVIEWER_LOCK, os.O_RDWR | os.O_CREAT, 0o0666)
-    except Exception:  # pylint: disable=broad-except
+    if not text:
         QMessageBox.warning(
             None,
             QCoreApplication.translate("Clipboard", "Warning!"),
             QCoreApplication.translate(
-                "Clipboard", "Error while accessing Qubes clipboard!"))
-    else:
+                "Clipboard", "Dom0 clipboard is empty!"))
+        return
+
+    text_enc = text.encode("utf-8")
+    if len(text_enc) > MAX_CLIPBOARD_BUFFER_SIZE:
+        QMessageBox.warning(
+            None,
+            QCoreApplication.translate("Clipboard", "Warning!"),
+            QCoreApplication.translate(
+                "Clipboard",
+                "Selected text is too big for Qubes clipboard (maximum 256 KB)!"))
+        return
+
+    error_msg = None
+    old_umask = os.umask(0o007)
+    file = None
+    locked = False
+    try:
+        # inter-appviewer lock
         try:
-            fcntl.flock(file, fcntl.LOCK_EX)
+            file = os.open(APPVIEWER_LOCK, os.O_RDWR | os.O_CREAT, 0o0660)
         except Exception:  # pylint: disable=broad-except
-            QMessageBox.warning(
-                None,
-                QCoreApplication.translate("Clipboard", "Warning!"),
-                QCoreApplication.translate(
-                    "Clipboard", "Error while locking Qubes clipboard!"))
-        else:
+            error_msg = QCoreApplication.translate(
+                "Clipboard", "Error while accessing Qubes clipboard!")
+        if error_msg is None:
             try:
-                with open(CLIPBOARD_CONTENTS, "w", encoding='utf-8') \
-                        as contents:
-                    contents.write(text)
-                with open(CLIPBOARD_SOURCE, "w", encoding='utf-8') as source:
-                    source.write("dom0")
+                fcntl.flock(file, fcntl.LOCK_EX)
+                locked = True
             except Exception:  # pylint: disable=broad-except
-                QMessageBox.warning(
-                    None,
-                    QCoreApplication.translate("Clipboard", "Warning!"),
-                    QCoreApplication.translate(
-                        "Clipboard", "Error while writing to Qubes clipboard!"))
+                error_msg = QCoreApplication.translate(
+                    "Clipboard", "Error while locking Qubes clipboard!")
+        if error_msg is None:
+            try:
+                _write_clipboard_files(text_enc)
+            except Exception:  # pylint: disable=broad-except
+                error_msg = QCoreApplication.translate(
+                    "Clipboard", "Error while writing to Qubes clipboard!")
+    finally:
+        if locked:
             fcntl.flock(file, fcntl.LOCK_UN)
-        os.close(file)
+        if file is not None:
+            os.close(file)
+        os.umask(old_umask)
+
+    if error_msg is not None:
+        QMessageBox.warning(
+            None,
+            QCoreApplication.translate("Clipboard", "Warning!"),
+            error_msg)
 
 
 # pylint: disable=invalid-name
