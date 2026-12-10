@@ -213,6 +213,41 @@ def settings_fixture(
     else:
         vm = test_qubes_app.domains[request.param]
         page = "basic"
+
+    for qube in [
+        "test-vm-bootmodes-nondefault",
+        "fedora-36-bootmodes",
+        "test-vm-bootmodes",
+    ]:
+        expected_call = (
+            qube,
+            "admin.vm.feature.CheckWithTemplate",
+            "boot-mode.name.mode1+deferred",
+            None,
+        )
+        test_qubes_app.expected_calls[expected_call] = b"0\x00Mode One"
+        expected_call = (
+            qube,
+            "admin.vm.feature.CheckWithTemplate",
+            "boot-mode.name.mode2+deferred",
+            None,
+        )
+        test_qubes_app.expected_calls[expected_call] = b"0\x00mode2"
+        expected_call = (
+            qube,
+            "admin.vm.feature.CheckWithTemplate",
+            "boot-mode.kernelopts.mode1+deferred",
+            None,
+        )
+        test_qubes_app.expected_calls[expected_call] = b"0\x00mode1kern"
+        expected_call = (
+            qube,
+            "admin.vm.feature.CheckWithTemplate",
+            "boot-mode.kernelopts.mode2+deferred",
+            None,
+        )
+        test_qubes_app.expected_calls[expected_call] = b"0\x00mode2kern1 mode2kern2"
+
     with mock.patch("subprocess.check_output") as mock_subprocess:
         mock_subprocess.side_effect = mock_subprocess_complex
         expected_call = (vm.name, "admin.vm.notes.Get", None, None)
@@ -464,7 +499,7 @@ def test_101_change_template(settings_fixture):
     settings_window, page, vm_name = settings_fixture
     vm = settings_window.qubesapp.domains[vm_name]
 
-    if vm.is_running() or not hasattr(vm, "template"):
+    if not hasattr(vm, "template"):
         assert not settings_window.template_name.isEnabled()
         return
 

@@ -200,7 +200,7 @@ def test_001_model_correctness(qapp, test_qubes_app):
             "Template"))
         template_data = model.data(index_template, Qt.ItemDataRole.DisplayRole)
         if hasattr(vm_object, 'template'):
-            assert vm_object.template == template_data
+            assert vm_object.active_template == template_data
         else:
             assert vm_object.klass == template_data
 
@@ -1134,7 +1134,7 @@ async def test_400_domain_added(qubes_manager):
     # simulate adding a new qube
     qubes_manager.qubes_app._qubes['test-new'] = MockQube(
         'test-new', qubes_manager.qubes_app, label='green',
-        template=FEDORA_OLD)
+        template=FEDORA_OLD, active_template=FEDORA_OLD)
     qubes_manager.qubes_app.update_vm_calls()
 
     qubes_manager.dispatcher.add_expected_event(
@@ -1187,7 +1187,8 @@ async def test_403_dispdomain_added(qubes_manager):
     # simulate adding a new qube
     qubes_manager.qubes_app._qubes['disp123'] = MockQube(
         'disp123', qubes_manager.qubes_app, label='red',
-        template='default-dvm', auto_cleanup=True, klass='DispVM', running=True)
+        template='default-dvm', active_template='default-dvm', auto_cleanup=True,
+        klass='DispVM', running=True)
     qubes_manager.qubes_app.update_vm_calls()
 
     qubes_manager.dispatcher.add_expected_event(
@@ -1277,6 +1278,7 @@ async def test_411_prop_change_tpl(qubes_manager):
             FEDORA_LATEST)
 
     qubes_manager.qubes_app._qubes['test-blue'].template = FEDORA_OLD
+    qubes_manager.qubes_app._qubes['test-blue'].active_template = FEDORA_OLD
     qubes_manager.qubes_app.update_vm_calls()
 
     qubes_manager.dispatcher.add_expected_event(
