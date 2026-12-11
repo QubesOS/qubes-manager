@@ -734,15 +734,18 @@ def test_109_renamevm(mock_warning, mock_thread, mock_input, settings_fixture):
     [{"vm": "test-vm-set", "page": "advanced"}],
     indirect=True,
 )
-@pytest.mark.parametrize("renamed", [True, False])
-def test_109a_renamevm_reopens_settings(settings_fixture, renamed):
-    """Settings reopen on the same tab for the new name only after a full rename."""
+@pytest.mark.parametrize(
+    "renamed, new_name",
+    [(True, "test-blue"), (False, "test-blue"), (True, "no-such-vm")],
+)
+def test_109a_renamevm_reopens_settings(settings_fixture, renamed, new_name):
+    """After a full rename, settings reopen on the same tab with a notice."""
     settings_window, page, vm_name = settings_fixture
     thread = mock.Mock(spec=vm_settings.RenameVMThread)
     thread.isFinished.return_value = True
     thread.msg = None
     thread.renamed = renamed
-    thread.new_vm_name = "test-blue"
+    thread.new_vm_name = new_name
     settings_window.threads_list.append(thread)
     settings_window.thread_closes = True
     qubesapp = settings_window.qubesapp
@@ -757,7 +760,7 @@ def test_109a_renamevm_reopens_settings(settings_fixture, renamed):
         mock_subprocess.side_effect = mock_subprocess_complex
         settings_window.clear_threads()
 
-    if not renamed:
+    if not renamed or new_name == "no-such-vm":
         assert settings_window.renamed_window is None
         return
     new_window = settings_window.renamed_window
@@ -766,6 +769,12 @@ def test_109a_renamevm_reopens_settings(settings_fixture, renamed):
     assert new_window.tabWidget.currentIndex() == (
         vm_settings.VMSettingsWindow.tabs_indices["advanced"]
     )
+    notice = new_window.findChild(QtWidgets.QMessageBox)
+    assert notice.isVisible()
+    assert notice.text() == (
+        "Qube <b>test-vm-set</b> has been renamed to <b>test-blue</b>."
+    )
+    notice.done(0)
     new_window.done(0)
 
 

@@ -960,6 +960,17 @@ class VMSettingsWindow(ui_settingsdlg.Ui_SettingsDialog, QtWidgets.QDialog):
             return
         self.renamed_window.setGeometry(self.geometry())
         self.renamed_window.show()
+        notice = QtWidgets.QMessageBox(
+            QtWidgets.QMessageBox.Icon.Information,
+            self.tr("Qube renamed"),
+            self.tr("Qube {old} has been renamed to {new}.").format(
+                old=f"<b>{self.vm.name}</b>", new=f"<b>{vm_name}</b>"
+            ),
+            QtWidgets.QMessageBox.StandardButton.Ok,
+            self.renamed_window,
+        )
+        notice.setTextFormat(QtCore.Qt.TextFormat.RichText)
+        notice.open()
 
     def remove_vm(self):
 
