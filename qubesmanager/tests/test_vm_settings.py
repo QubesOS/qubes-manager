@@ -2356,3 +2356,80 @@ def test_604_device_filter(settings_fixture):
         if not item.isHidden():
             for i in item.dev.interfaces:
                 assert i.category not in settings_window.device_radio_buttons.values()
+
+
+def _reopen_with_no_strict_reset(settings_fixture, qapp, value):
+    """Open the settings of test-pci-dev again, with no-strict-reset stored as
+    value for its PCI device. Returns the window and the assignment as sent."""
+    old_window, _page, vm_name = settings_fixture
+    qubesapp = old_window.qubesapp
+    assignment = (
+        b"device_id='0x8008:0x1234::p040000' port_id='00_04.3' devclass='pci' "
+        b"backend_domain='dom0' mode='required' frontend_domain='test-pci-dev'"
+    )
+    qubesapp.expected_calls[(vm_name, "admin.vm.device.pci.Assigned", None, None)] = (
+        b"0\x00dom0+00_04.3 " + assignment + f" _no-strict-reset='{value}'\n".encode()
+    )
+    window = vm_settings.VMSettingsWindow(
+        qubesapp.domains[vm_name], "devices", qapp, qubesapp
+    )
+    return window, assignment
+
+
+@check_errors
+@pytest.mark.parametrize("settings_fixture", ["test-pci-dev"], indirect=True)
+def test_605_device_no_strict_reset(settings_fixture, qapp):
+    settings_window, assignment = _reopen_with_no_strict_reset(
+        settings_fixture, qapp, "True"
+    )
+    qubesapp = settings_window.qubesapp
+    device = "dom0+00_04.3+0x8008+0x1234++p040000"
+    strict_call = ("test-pci-dev", "admin.vm.device.pci.Assign", device, assignment)
+    no_strict_call = (
+        "test-pci-dev",
+        "admin.vm.device.pci.Assign",
+        device,
+        assignment + b" _no-strict-reset='True'",
+    )
+    for call in (
+        ("test-pci-dev", "admin.vm.device.pci.Unassign", device, None),
+        strict_call,
+        no_strict_call,
+    ):
+        qubesapp.expected_calls[call] = b"0\x00"
+
+    def strict_reset_dialog():
+        return vm_settings.device_list.PCIDeviceListWindow(
+            vm=settings_window.vm,
+            qapp=qapp,
+            dev_list=settings_window.dev_list,
+            no_strict_reset_list=settings_window.new_strict_reset_list,
+            parent=settings_window,
+        )
+
+    # the device is shown as selected, and unselecting it removes the option
+    dialog = strict_reset_dialog()
+    assert len(dialog.device_list.selectedItems()) == 1
+    dialog.device_list.clearSelection()
+    dialog.save_and_apply()
+    settings_window.apply()
+    assert strict_call in qubesapp.actual_calls
+    assert no_strict_call not in qubesapp.actual_calls
+
+    # selecting it again in the same window sets the option again
+    dialog = strict_reset_dialog()
+    assert not dialog.device_list.selectedItems()
+    dialog.device_list.selectAll()
+    dialog.save_and_apply()
+    settings_window.apply()
+    assert no_strict_call in qubesapp.actual_calls
+
+
+@check_errors
+@pytest.mark.parametrize("settings_fixture", ["test-pci-dev"], indirect=True)
+def test_606_device_no_strict_reset_false(settings_fixture, qapp):
+    # a stored "False" means the option is off, as it does for qubesd
+    settings_window, _assignment = _reopen_with_no_strict_reset(
+        settings_fixture, qapp, "False"
+    )
+    assert settings_window.current_strict_reset_list == []

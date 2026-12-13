@@ -1653,15 +1653,18 @@ class VMSettingsWindow(ui_settingsdlg.Ui_SettingsDialog, QtWidgets.QDialog):
                     current_assignment = old_assignments[0]
                     self.vm.devices["pci"].unassign(current_assignment)
 
-                    current_assignment.options["no-strict-reset"] = (
-                        dev.port_id in self.new_strict_reset_list
-                    )
+                    if dev.port_id in self.new_strict_reset_list:
+                        current_assignment.options["no-strict-reset"] = True
+                    else:
+                        current_assignment.options.pop("no-strict-reset", None)
 
                     self.vm.devices["pci"].assign(current_assignment)
 
             for ass in self.vm.devices["pci"].get_assigned_devices(required_only=True):
                 if ass.device not in new_devs:
                     self.vm.devices["pci"].unassign(ass)
+
+            self.current_strict_reset_list = self.new_strict_reset_list.copy()
 
         except qubesadmin.exc.QubesException as ex:
             if utils.is_debug():
@@ -1695,10 +1698,10 @@ class VMSettingsWindow(ui_settingsdlg.Ui_SettingsDialog, QtWidgets.QDialog):
         for assignment in self.vm.devices["pci"].get_assigned_devices(
             required_only=True
         ):
-            if assignment.options.get("no-strict-reset", False):
-                self.current_strict_reset_list.append(
-                    assignment.port_id.replace("_", ":")
-                )
+            # the values qubesd takes as "on"
+            value = str(assignment.options.get("no-strict-reset", "")).lower()
+            if value in ("1", "yes", "true", "on"):
+                self.current_strict_reset_list.append(assignment.port_id)
         self.new_strict_reset_list = self.current_strict_reset_list.copy()
 
     def strict_reset_button_pressed(self):
