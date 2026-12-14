@@ -450,6 +450,18 @@ def test_24_cancel_in_progress(mock_write, mock_warning,
         assert expected_call in backup_dlg.qubes_app.actual_calls
 
 
+@mock.patch('os.remove')
+@mock.patch('PyQt6.QtWidgets.QMessageBox.warning')
+def test_25_error_shown_as_plain_text(
+        mock_warning, _mock_remove, backup_dlg, untrusted_text, shown_text):
+    backup_dlg.thread = mock.Mock(msg=untrusted_text)
+
+    backup_dlg.backup_finished()
+
+    message = shown_text(mock_warning.call_args[0][2])
+    assert message == 'ERROR: ' + untrusted_text
+
+
 def test_101_backup_thread_vm_on():
     vm = unittest.mock.Mock(spec=['is_running', 'app'],
                             **{'is_running.return_value': True})

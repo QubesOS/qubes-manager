@@ -22,6 +22,7 @@
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #
 
+import html
 import itertools
 import os
 import re
@@ -495,6 +496,17 @@ def get_path_from_vm(vm, service_name):
         return untrusted_path.strip()
     raise ValueError(QtCore.QCoreApplication.translate(
         "ManagerUtils", 'Unexpected characters in path.'))
+
+
+def escape_for_rich_text(untrusted_text: str) -> str:
+    """Return rich text that shows untrusted_text the way plain text would.
+
+    Where Qt guesses the format it looks at the first line only, so start
+    the text with this span or with another tag. The span also keeps line
+    breaks and spaces.
+    """
+    return '<span style="white-space: pre-wrap">{}</span>'.format(
+        html.escape(untrusted_text))
 
 
 def format_dependencies_list(dependencies):

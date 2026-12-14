@@ -211,7 +211,7 @@ class Template(TreeItem):
             text += tr("<b>Install time:</b> ") + self.install_time.strftime(
                 "%Y-%m-%d %H:%M") + "<br>"
         text += "<br>"
-        text += self._description
+        text += utils.escape_for_rich_text(self._description)
         return text
 
     @property
@@ -620,9 +620,8 @@ class TemplateInstallProgressDialog(
                 self.textEdit.setPlainText(status_text)
             result = await proc.wait() == 0
             if not result:
-                self.textEdit.setHtml(
-                    status_text.replace("\n", "<br />") +
-                    "<br /><font color='red'>ERROR PERFORMING OPERATION</font>")
+                self.textEdit.append(
+                    "<font color='red'>ERROR PERFORMING OPERATION</font>")
             self.add_ok_button(error=not result)
             self.progressBar.setMaximum(100)
             self.progressBar.setValue(100 if result else 0)
@@ -802,7 +801,8 @@ class QvmTemplateWindow(
                 PyQt6.QtWidgets.QMessageBox.warning(
                     self,
                     self.tr('Failed to fetch template list!'),
-                    self.tr('Failed to fetch template list: \n') + stderr
+                    utils.escape_for_rich_text(
+                        self.tr('Failed to fetch template list: \n') + stderr)
                 )
             self.label_loading.setVisible(False)
             self.info_frame.setVisible(True)

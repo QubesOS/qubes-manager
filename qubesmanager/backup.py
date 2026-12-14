@@ -454,8 +454,8 @@ class BackupVMsWindow(ui_backupdlg.Ui_Backup, QtWidgets.QWizard):
             self.progress_status.setText(self.tr("Backup error"))
             QtWidgets.QMessageBox.warning(
                 self, self.tr("Backup error"),
-                self.tr("ERROR: {}").format(
-                    self.thread.msg))
+                utils.escape_for_rich_text(
+                    self.tr("ERROR: {}").format(self.thread.msg)))
             self.button(self.WizardButton.CancelButton).setEnabled(False)
             self.button(self.WizardButton.FinishButton).setEnabled(True)
             self.cleanup_temporary_files()

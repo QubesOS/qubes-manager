@@ -19,6 +19,7 @@
 #
 
 import pytest
+from PyQt6 import QtWidgets
 from qubesadmin.tests.mock_app import MockQubesComplete
 
 
@@ -32,3 +33,23 @@ def test_qubes_app():
     test_qapp.update_vm_calls()
 
     return test_qapp
+
+
+@pytest.fixture(params=[
+    'tar: <b>read</b> error &amp; exit\n  second line',
+    "tar: can't read 'R&D' -> exit 2",
+], ids=['markup', 'no-markup'])
+def untrusted_text(request):
+    """Text from another qube, which dialogs have to show as it is"""
+    return request.param
+
+
+@pytest.fixture
+def shown_text(qapp):
+    """Return what a widget that guesses the text format shows for a text"""
+    def shown(text):
+        # QTextEdit.setText() guesses the format like a message box does
+        widget = QtWidgets.QTextEdit()
+        widget.setText(text)
+        return widget.toPlainText()
+    return shown

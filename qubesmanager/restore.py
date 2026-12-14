@@ -77,7 +77,7 @@ class RestoreThread(QtCore.QThread):
                         "~/QubesIncoming/backup#restore-*, "
                         "investigate them and/or clean them up"))
         if err_msg:
-            self.msg = '<br />'.join(err_msg)
+            self.msg = utils.escape_for_rich_text('\n'.join(err_msg))
             self.msg = '<b><font color="red">{0}</font></b><br />'.format(
                 self.tr("Finished with errors!")) + self.msg
         else:
@@ -203,7 +203,8 @@ class RestoreVMsWindow(ui_restoredlg.Ui_Restore, QtWidgets.QWizard):
                 self.select_vms_widget.available_list.addItem(vmname)
         except (exc.QubesException, OSError) as ex:
             QtWidgets.QMessageBox.warning(
-                self, self.tr("Restore error!"), str(ex))
+                self, self.tr("Restore error!"),
+                utils.escape_for_rich_text(str(ex)))
             self.backup_restore = None
             self.vms_to_restore = None
             self.restart()
@@ -287,11 +288,9 @@ class RestoreVMsWindow(ui_restoredlg.Ui_Restore, QtWidgets.QWizard):
         try:
             log_record = self.feedback_queue.get_nowait()
             while log_record:
+                output = utils.escape_for_rich_text(log_record.getMessage())
                 if log_record.levelno in (logging.ERROR, logging.CRITICAL):
-                    output = '<font color="red">{0}</font>'.format(
-                        log_record.getMessage())
-                else:
-                    output = log_record.getMessage()
+                    output = '<font color="red">{0}</font>'.format(output)
                 self.append_output(output)
                 log_record = self.feedback_queue.get_nowait()
         except Empty:
