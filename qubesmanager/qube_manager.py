@@ -865,7 +865,7 @@ class VmManagerWindow(ui_qubemanager.Ui_VmManagerWindow, QMainWindow):
         self.searchbox = SearchBox()
         self.searchbox.setValidator(QRegularExpressionValidator(
             QRegularExpression(
-                "[a-zA-Z0-9_-]*",
+                "[a-zA-Z0-9_.-]*",
                 QRegularExpression.PatternOption.CaseInsensitiveOption),
             None))
         self.searchbox.textChanged.connect(self.do_search)

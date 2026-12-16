@@ -80,7 +80,7 @@ class CloneVMDlg(QtWidgets.QDialog, Ui_CloneVMDlg):
 
         self.name.setValidator(QtGui.QRegularExpressionValidator(
             QtCore.QRegularExpression(
-                "[a-zA-Z0-9_-]*",
+                "[a-zA-Z0-9_.-]*",
                 QtCore.QRegularExpression.PatternOption.CaseInsensitiveOption),
             None))
         self.name.selectAll()
