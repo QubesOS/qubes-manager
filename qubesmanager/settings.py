@@ -337,11 +337,13 @@ class VMSettingsWindow(ui_settingsdlg.Ui_SettingsDialog, QtWidgets.QDialog):
                     self.progress.hide()
                     self.progress = None
 
+                # remove the thread first: the message box below runs a nested
+                # event loop that can call this method for another thread
+                self.threads_list.remove(thread)
+
                 if thread.msg:
                     (title, msg) = thread.msg
                     QtWidgets.QMessageBox.warning(self, title, msg)
-
-                self.threads_list.remove(thread)
 
                 if self.thread_closes:
                     self.done(0)

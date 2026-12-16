@@ -829,6 +829,36 @@ def test_113_change_netvm_anon(mock_warning, settings_fixture):
     assert change_netvm_call in settings_window.qubesapp.actual_calls
 
 
+@mock.patch("PyQt6.QtWidgets.QMessageBox.warning")
+@pytest.mark.parametrize("settings_fixture", ["test-vm-set"], indirect=True)
+def test_114_clear_threads_nested(mock_warning, settings_fixture):
+    # a message box runs a nested event loop, which can deliver the finished
+    # signal of another thread and call clear_threads() again
+    settings_window, _, _ = settings_fixture
+
+    def deliver_second_signal(*_args):
+        if mock_warning.call_count == 1:
+            settings_window.clear_threads()
+
+    mock_warning.side_effect = deliver_second_signal
+    settings_window.threads_list = [
+        mock.Mock(
+            spec=["isFinished", "msg"],
+            msg=("Error", text),
+            **{"isFinished.return_value": True},
+        )
+        for text in ("First", "Second")
+    ]
+
+    settings_window.clear_threads()
+
+    assert [call.args[2] for call in mock_warning.call_args_list] == [
+        "First",
+        "Second",
+    ]
+    assert not settings_window.threads_list
+
+
 # ADVANCED TAB
 
 

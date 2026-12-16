@@ -1264,6 +1264,10 @@ class VmManagerWindow(ui_qubemanager.Ui_VmManagerWindow, QMainWindow):
                     self.progress.hide()
                     self.progress = None
 
+                # remove the thread first: the message box below runs a nested
+                # event loop that can call this method for another thread
+                self.threads_list.remove(thread)
+
                 if thread.msg:
                     (title, msg) = thread.msg
                     if thread.msg_is_success:
@@ -1277,7 +1281,6 @@ class VmManagerWindow(ui_qubemanager.Ui_VmManagerWindow, QMainWindow):
                             title,
                             msg)
 
-                self.threads_list.remove(thread)
                 return
 
         raise RuntimeError(self.tr('No finished thread found'))
