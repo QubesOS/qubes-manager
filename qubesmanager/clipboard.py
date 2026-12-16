@@ -21,6 +21,7 @@
 
 import os
 import fcntl
+import time
 from math import log
 
 # pylint: disable=import-error
@@ -29,7 +30,33 @@ from PyQt6.QtCore import QCoreApplication
 
 APPVIEWER_LOCK = "/var/run/qubes/appviewer.lock"
 CLIPBOARD_CONTENTS = "/var/run/qubes/qubes-clipboard.bin"
+CLIPBOARD_IMAGE = CLIPBOARD_CONTENTS + ".image"
+CLIPBOARD_METADATA = CLIPBOARD_CONTENTS + ".metadata"
 CLIPBOARD_SOURCE = CLIPBOARD_CONTENTS + ".source"
+
+MAX_CLIPBOARD_BUFFER_SIZE = 256000
+
+# the record qubes-guid writes after a copy, here for a text copied in dom0;
+# 65545 is version 1.9 of the GUI protocol, as qui-clipboard writes it
+DOM0_COPY_METADATA = """{{
+"vmname":"dom0",
+"xevent_timestamp":{timestamp},
+"successful":1,
+"copy_action":1,
+"paste_action":0,
+"malformed_request":0,
+"oversized_request":0,
+"cleared":{cleared},
+"qrexec_clipboard":0,
+"sent_size":{size},
+"buffer_size":{limit},
+"data_type":0,
+"image_width":0,
+"image_height":0,
+"protocol_version_xside":65545,
+"protocol_version_vmside":65545
+}}
+"""
 
 
 def do_dom0_copy():
@@ -37,6 +64,15 @@ def do_dom0_copy():
 
 
 def copy_text_to_qubes_clipboard(text):
+    text_enc = text.encode("utf-8")
+    if len(text_enc) > MAX_CLIPBOARD_BUFFER_SIZE:
+        QMessageBox.warning(
+            None,
+            QCoreApplication.translate("Clipboard", "Warning!"),
+            QCoreApplication.translate(
+                "Clipboard", "Text is too big for Qubes clipboard!"))
+        return
+
     # inter-appviewer lock
 
     try:
@@ -58,9 +94,16 @@ def copy_text_to_qubes_clipboard(text):
                     "Clipboard", "Error while locking Qubes clipboard!"))
         else:
             try:
-                with open(CLIPBOARD_CONTENTS, "w", encoding='utf-8') \
-                        as contents:
-                    contents.write(text)
+                with open(CLIPBOARD_CONTENTS, "wb") as contents:
+                    contents.write(text_enc)
+                if os.path.exists(CLIPBOARD_IMAGE):
+                    os.truncate(CLIPBOARD_IMAGE, 0)
+                with open(CLIPBOARD_METADATA, "w", encoding='ascii') as metadata:
+                    metadata.write(DOM0_COPY_METADATA.format(
+                        # Xorg's event time: CLOCK_MONOTONIC in milliseconds
+                        timestamp=int(time.monotonic() * 1000) & 0xFFFFFFFF,
+                        cleared=int(not text_enc), size=len(text_enc),
+                        limit=MAX_CLIPBOARD_BUFFER_SIZE))
                 with open(CLIPBOARD_SOURCE, "w", encoding='utf-8') as source:
                     source.write("dom0")
             except Exception:  # pylint: disable=broad-except
