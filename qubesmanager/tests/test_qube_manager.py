@@ -1126,6 +1126,33 @@ def test_320_clear_threads(mock_warning, mock_info, qubes_manager):
     assert len(qubes_manager.threads_list) == 3
 
 
+@mock.patch('PyQt6.QtWidgets.QMessageBox.warning')
+def test_321_clear_threads_nested(mock_warning, qubes_manager):
+    # a message box runs a nested event loop, which can deliver the finished
+    # signal of another thread and call clear_threads() again
+    mock_thread_1 = mock.Mock(
+        spec=['isFinished', 'msg', 'msg_is_success'],
+        msg=("Error", "First"), msg_is_success=False,
+        **{'isFinished.return_value': True})
+    mock_thread_2 = mock.Mock(
+        spec=['isFinished', 'msg', 'msg_is_success'],
+        msg=("Error", "Second"), msg_is_success=False,
+        **{'isFinished.return_value': True})
+
+    def deliver_second_signal(*_args):
+        if mock_warning.call_count == 1:
+            qubes_manager.clear_threads()
+
+    mock_warning.side_effect = deliver_second_signal
+    qubes_manager.threads_list = [mock_thread_1, mock_thread_2]
+
+    qubes_manager.clear_threads()
+
+    assert [call.args[2] for call in mock_warning.call_args_list] == \
+        ["First", "Second"]
+    assert not qubes_manager.threads_list
+
+
 @pytest.mark.asyncio(loop_scope="module")
 async def test_400_domain_added(qubes_manager):
     initial_vms = _get_current_vms(qubes_manager)
