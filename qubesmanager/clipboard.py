@@ -31,12 +31,23 @@ APPVIEWER_LOCK = "/var/run/qubes/appviewer.lock"
 CLIPBOARD_CONTENTS = "/var/run/qubes/qubes-clipboard.bin"
 CLIPBOARD_SOURCE = CLIPBOARD_CONTENTS + ".source"
 
+MAX_CLIPBOARD_BUFFER_SIZE = 256000
+
 
 def do_dom0_copy():
     copy_text_to_qubes_clipboard(QApplication.clipboard().text())
 
 
 def copy_text_to_qubes_clipboard(text):
+    text_enc = text.encode("utf-8")
+    if len(text_enc) > MAX_CLIPBOARD_BUFFER_SIZE:
+        QMessageBox.warning(
+            None,
+            QCoreApplication.translate("Clipboard", "Warning!"),
+            QCoreApplication.translate(
+                "Clipboard", "Text is too big for Qubes clipboard!"))
+        return
+
     # inter-appviewer lock
 
     try:
@@ -58,9 +69,8 @@ def copy_text_to_qubes_clipboard(text):
                     "Clipboard", "Error while locking Qubes clipboard!"))
         else:
             try:
-                with open(CLIPBOARD_CONTENTS, "w", encoding='utf-8') \
-                        as contents:
-                    contents.write(text)
+                with open(CLIPBOARD_CONTENTS, "wb") as contents:
+                    contents.write(text_enc)
                 with open(CLIPBOARD_SOURCE, "w", encoding='utf-8') as source:
                     source.write("dom0")
             except Exception:  # pylint: disable=broad-except
