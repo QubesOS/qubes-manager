@@ -21,6 +21,7 @@
 from unittest import mock
 import pytest
 
+from qubesadmin.tests.mock_app import MockQube
 from qubesmanager import clone_vm
 
 # empty entry means the cloneVM dialog was called without specifying source VM
@@ -208,3 +209,18 @@ def test_07_launch_settings(mock_subprocess, _mock_info, _mock_progress,
         clone_dlg.buttonBox.StandardButton.Ok).click()
 
     mock_subprocess(['qubes-vm-settings', "clone-test"])
+
+
+def test_08_edit_name_with_dot(qapp, test_qubes_app, qtbot):
+    # qube names may contain dots, so the suggested clone name can too
+    test_qubes_app._qubes["test.dot"] = MockQube(
+        name="test.dot", qapp=test_qubes_app, template="fedora-36")
+    test_qubes_app.update_vm_calls()
+    clone_dlg = clone_vm.CloneVMDlg(
+        qapp, test_qubes_app, src_vm=test_qubes_app.domains["test.dot"])
+    assert clone_dlg.name.text() == 'test.dot-clone-1'
+
+    clone_dlg.name.end(False)
+    qtbot.keyClicks(clone_dlg.name, '0')
+
+    assert clone_dlg.name.text() == 'test.dot-clone-10'

@@ -741,6 +741,13 @@ def test_236_clear_searchbox(qubes_manager, qtbot):
     assert expected_number == actual_number
 
 
+def test_237_searchbox_dot(qubes_manager, qtbot):
+    # qube names may contain dots
+    qtbot.keyClicks(qubes_manager.searchbox, 'sys.')
+
+    assert qubes_manager.searchbox.text() == 'sys.'
+
+
 ### Test right click menus - template and netvm
 
 
