@@ -226,6 +226,7 @@ class QubesFirewallRulesModel(QtCore.QAbstractItemModel):
                         (service["name"], int(service["port"]),))
 
         self.fw_changed = False
+        self.saved_choice = None  # last choice saved from this window
         self.allow = None  # is the default policy allow or deny
         self.temp_full_access_expire_time = None  # temporary full access time
         self.__vm = None  # VM that the model applies to
@@ -397,7 +398,10 @@ class QubesFirewallRulesModel(QtCore.QAbstractItemModel):
                     temp_full_access_time=None):
         assert self.__vm is not None
 
-        if self.allow != allow or \
+        choice = (allow, temp_full_access, temp_full_access_time)
+        if self.saved_choice:
+            self.fw_changed |= choice != self.saved_choice
+        elif self.allow != allow or \
                 (self.temp_full_access_expire_time != 0) != temp_full_access:
             self.fw_changed = True
 
@@ -416,6 +420,8 @@ class QubesFirewallRulesModel(QtCore.QAbstractItemModel):
 
         if self.fw_changed:
             self.write_firewall_conf(self.__vm, conf)
+            self.saved_choice = choice
+            self.fw_changed = False
 
     def populate_edit_dialog(self, dialog, row):
         address = self.get_column_string(0, self.children[row])
