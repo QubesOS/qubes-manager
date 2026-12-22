@@ -11,10 +11,12 @@
 # GNU General Public License for more details.
 
 import string
+from types import SimpleNamespace
 from unittest import mock
 
 import pytest
 from PyQt6 import QtGui, QtWidgets
+from qubesadmin.firewall import Rule
 
 from qubesmanager import firewall
 
@@ -94,3 +96,15 @@ def test_comment_does_not_enable_ok_before_address(qtbot):
     dialog.commentLineEdit.setText('Valid comment')
     assert not button.isEnabled()
 
+
+def test_full_access_saved_once():
+    vm = SimpleNamespace(firewall=SimpleNamespace(
+        rules=[Rule(None, action='accept')]))
+    model = firewall.QubesFirewallRulesModel()
+    model.set_vm(vm)
+    model.apply_rules(False, True, 1)
+    saved_rules = vm.firewall.rules
+    model.apply_rules(False, True, 1)
+    assert vm.firewall.rules is saved_rules
+    model.apply_rules(False, True, 5)
+    assert vm.firewall.rules is not saved_rules
