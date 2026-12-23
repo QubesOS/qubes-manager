@@ -7,7 +7,6 @@
 /usr/bin/qubes-template-manager
 /usr/bin/qvm-template-gui
 /usr/bin/qubes-vm-clone
-/usr/libexec/qubes-manager/mount_for_backup.sh
 /usr/libexec/qubes-manager/qvm_about.sh
 
 /usr/lib/*/dist-packages/qubesmanager/__pycache__
