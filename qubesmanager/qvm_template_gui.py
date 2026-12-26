@@ -26,6 +26,7 @@
 
 import abc
 import asyncio
+import codecs
 import collections
 import functools
 import subprocess
@@ -36,6 +37,7 @@ import json
 import os
 import typing
 import shlex
+import signal
 
 import PyQt6  # pylint: disable=import-error
 import PyQt6.QtWidgets  # pylint: disable=import-error
@@ -566,16 +568,22 @@ class TemplateInstallProgressDialog(
         super().__init__()
         self.setupUi(self)
         self.command = command
+        self.process = None
+        self.task = None
+        self.aborted = False
         self.window().setWindowTitle(window_title)
 
-        # currently this button does nothing
-        # self.cancel_button = self.button_box.addButton(
-        #     "Abort",
-        #     PyQt6.QtWidgets.QDialogButtonBox.ButtonRole.RejectRole)
+        self.abort_button = self.button_box.addButton(
+            self.tr("Abort"),
+            PyQt6.QtWidgets.QDialogButtonBox.ButtonRole.ActionRole)
+        self.abort_button.clicked.connect(self.abort)
+        utils.style_secondary_button(self.abort_button)
+        # nothing to download, so no part that is safe to interrupt
+        self.abort_button.setEnabled('remove' not in command)
 
     def add_ok_button(self, error: bool = False):
-        """Replace the "Cancel" button with OK or "Close" button"""
-        # self.button_box.removeButton(self.cancel_button)
+        """Replace the "Abort" button with OK or "Close" button"""
+        self.button_box.removeButton(self.abort_button)
         ok_button: PyQt6.QtWidgets.QPushButton = self.button_box.addButton(
             "Close" if error else "OK",
             PyQt6.QtWidgets.QDialogButtonBox.ButtonRole.AcceptRole)
@@ -583,6 +591,45 @@ class TemplateInstallProgressDialog(
             utils.style_secondary_button(ok_button)
         else:
             utils.style_primary_button(ok_button)
+
+    def reject(self):
+        """Called for Escape and closing the window.
+
+        Keep the window open, with its progress, until qvm-template is done"""
+        if self.task is None or self.task.done():
+            super().reject()
+        elif not self.aborted:
+            message = self.tr("This window will stay open until the operation "
+                              "is finished.")
+            if self.abort_button.isEnabled():
+                message += " " + self.tr("To stop the download, use "
+                                         "\"Abort\".")
+            # not exec(): the output must still be read while this is shown
+            PyQt6.QtWidgets.QMessageBox(
+                PyQt6.QtWidgets.QMessageBox.Icon.Information,
+                self.tr("Operation in progress"),
+                message,
+                PyQt6.QtWidgets.QMessageBox.StandardButton.Ok,
+                self).open()
+
+    def abort(self):
+        """Stop the download, and close the window once it has stopped"""
+        self.aborted = True
+        self.abort_button.setEnabled(False)
+        if self.process:
+            asyncio.create_task(self._abort())
+
+    async def _abort(self):
+        # SIGINT lets qvm-template remove its temporary files
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                os.killpg(self.process.pid, sig)
+                await asyncio.wait_for(self.process.wait(), 10)
+                return
+            except ProcessLookupError:
+                return
+            except asyncio.TimeoutError:
+                pass
 
     @staticmethod
     def _process_cr(text):
@@ -605,20 +652,32 @@ class TemplateInstallProgressDialog(
             #        the messages can be displayed in time.
             envs = os.environ.copy()
             envs['PYTHONUNBUFFERED'] = '1'
+            # a new session, to stop also the processes it started
             proc = await asyncio.create_subprocess_exec(
                 *self.command,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.STDOUT,
-                env=envs)
+                env=envs,
+                start_new_session=True)
+            self.process = proc
+            if self.aborted:
+                asyncio.create_task(self._abort())
             status_text = ''
+            # a read can end in the middle of a progress bar character
+            decoder = codecs.getincrementaldecoder('UTF-8')()
             while True:
                 line = await proc.stdout.read(100)
                 if line == b'':
                     break
-                line = line.decode('UTF-8')
+                line = decoder.decode(line)
                 status_text = self._process_cr(status_text + line)
                 self.textEdit.setPlainText(status_text)
+                if 'Installing template' in status_text:
+                    self.abort_button.setEnabled(False)
             result = await proc.wait() == 0
+            if self.aborted:
+                self.done(PyQt6.QtWidgets.QDialog.DialogCode.Rejected.value)
+                return False
             if not result:
                 self.textEdit.setHtml(
                     status_text.replace("\n", "<br />") +
@@ -627,7 +686,7 @@ class TemplateInstallProgressDialog(
             self.progressBar.setMaximum(100)
             self.progressBar.setValue(100 if result else 0)
             return result
-        asyncio.create_task(coro())
+        self.task = asyncio.create_task(coro())
 
 
 class QvmTemplateWindow(
