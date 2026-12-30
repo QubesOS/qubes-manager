@@ -36,9 +36,10 @@ from qubesadmin import utils
 from PyQt6 import QtWidgets
 
 # pylint: disable=import-error
-from PyQt6.QtCore import (Qt, QAbstractTableModel, QObject, pyqtSlot, QEvent,
-                          QSettings, QRegularExpression, QSortFilterProxyModel,
-                          QSize, QProcess, QPoint, QTimer, QT_TRANSLATE_NOOP)
+from PyQt6.QtCore import (Qt, QAbstractTableModel, QObject, pyqtSignal,
+                          pyqtSlot, QEvent, QSettings, QRegularExpression,
+                          QSortFilterProxyModel, QSize, QProcess, QPoint,
+                          QTimer, QT_TRANSLATE_NOOP)
 
 # pylint: disable=import-error
 from PyQt6.QtWidgets import (QLineEdit, QStyledItemDelegate, QToolTip,
@@ -758,13 +759,24 @@ class StartVMThread(common_threads.QubesThread):
 
 # pylint: disable=too-few-public-methods
 class ShutdownVMThread(common_threads.QubesThread):
-    def __init__(self, vm, force: bool = False, wait: bool = False):
+    # emitted when all qubes from "first" are halted
+    first_halted = pyqtSignal()
+
+    def __init__(self, vm, force: bool = False, wait: bool = False, first=()):
         super().__init__(vm)
         self.force = force
         self.wait_end = wait  # wait() is callable, let's not interfere.
+        self.first = first
 
     def run(self):
         try:
+            for vm in self.first:
+                try:
+                    vm.shutdown(wait=True)
+                except exc.QubesVMNotStartedError:
+                    pass
+            if self.first:
+                self.first_halted.emit()
             self.vm.shutdown(force=self.force, wait=self.wait_end)
         except exc.QubesException as ex:
             self.msg = ("Error starting Qube!", str(ex))
@@ -1780,9 +1792,42 @@ class VmManagerWindow(ui_qubemanager.Ui_VmManagerWindow, QMainWindow):
                 connected_vms.append(connected_vm)
                 self.get_connected_vms(connected_vm, connected_vms)
 
+    @staticmethod
+    def get_block_device_users(vm):
+        """Running qubes which use a block device provided by this qube."""
+        users = []
+        for device in vm.devices['block'].get_exposed_devices():
+            user = device.attachment
+            if user and user not in users and user.klass != 'AdminVM' \
+                    and user.is_running():
+                users.append(user)
+        return users
+
+    def monitor_shutdown(self, vm, check_time, and_restart):
+        self.shutdown_monitor[vm.qid] = VmShutdownMonitor(vm, check_time,
+                                                          and_restart, self)
+        # noinspection PyCallByClass,PyTypeChecker
+        QTimer.singleShot(check_time, self.shutdown_monitor[
+            vm.qid].check_if_vm_has_shutdown)
+
     def shutdown_vm(self, vm, force=False, check_time=vm_restart_check_timeout,
                     and_restart=False):
         try:
+            device_users = self.get_block_device_users(vm)
+            if device_users:
+                reply = QMessageBox.question(
+                    self, self.tr("Qube Shutdown Confirmation"),
+                    self.tr("Disks provided by <b>'{0}'</b> are in use!"
+                        "<br><small>To avoid data loss, these qubes will be "
+                        "shut down first: </small><b>'{1}'</b>"
+                        "<br>Do you want to continue?").format(vm.name,
+                            ", ".join([x.name for x in device_users])),
+                    QMessageBox.StandardButton.Yes |
+                    QMessageBox.StandardButton.Cancel)
+
+                if reply != QMessageBox.StandardButton.Yes:
+                    return False
+
             connected_vms = []
 
             if not and_restart:
@@ -1808,7 +1853,12 @@ class VmManagerWindow(ui_qubemanager.Ui_VmManagerWindow, QMainWindow):
                     thread.finished.connect(self.clear_threads)
                     thread.start()
 
-            thread = ShutdownVMThread(vm, force=force, wait=True)
+            thread = ShutdownVMThread(vm, force=force, wait=True,
+                                      first=device_users)
+            if device_users:
+                # do not offer to kill the qube while it waits for the others
+                thread.first_halted.connect(partial(
+                    self.monitor_shutdown, vm, check_time, and_restart))
             self.threads_list.append(thread)
             thread.finished.connect(self.clear_threads)
             thread.start()
@@ -1819,11 +1869,8 @@ class VmManagerWindow(ui_qubemanager.Ui_VmManagerWindow, QMainWindow):
                 self.tr("ERROR: {0}").format(ex))
             return False
 
-        self.shutdown_monitor[vm.qid] = VmShutdownMonitor(vm, check_time,
-                                                          and_restart, self)
-        # noinspection PyCallByClass,PyTypeChecker
-        QTimer.singleShot(check_time, self.shutdown_monitor[
-            vm.qid].check_if_vm_has_shutdown)
+        if not device_users:
+            self.monitor_shutdown(vm, check_time, and_restart)
 
         return True
 

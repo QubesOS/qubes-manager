@@ -591,6 +591,60 @@ def test_215_updatevm_template(mock_thread, qapp, test_qubes_app):
     mock_thread().start.assert_called_once_with()
 
 
+def _attach_block_device(app, backend, frontend):
+    app.expected_calls[
+        (backend, 'admin.vm.device.block.Available', None, None)] = \
+        (f"0\0loop0 device_id='*' port_id='loop0' devclass='block' "
+         f"backend_domain='{backend}' interfaces='b******' "
+         f"attachment='{frontend}'\n").encode()
+
+
+@mock.patch("PyQt6.QtWidgets.QMessageBox.question")
+@mock.patch('PyQt6.QtCore.QTimer.singleShot')
+@mock.patch('qubesmanager.qube_manager.VmShutdownMonitor')
+@pytest.mark.parametrize('restart', [False, True])
+def test_217_shutdownvm_block_device_in_use(mock_monitor, _mock_timer,
+                                            mock_question, qubes_manager,
+                                            qtbot, restart):
+    app = qubes_manager.qubes_app
+    vm = app.domains['test-blue']
+    _attach_block_device(app, 'test-blue', 'sys-net')
+    user_shutdown = ('sys-net', 'admin.vm.Shutdown', 'wait', None)
+    vm_shutdown = ('test-blue', 'admin.vm.Shutdown',
+                   'force+wait' if restart else 'wait', None)
+    app.expected_calls[user_shutdown] = b'0\x00'
+    app.expected_calls[vm_shutdown] = b'0\x00'
+
+    # nothing happens without a confirmation
+    mock_question.return_value = QMessageBox.StandardButton.Cancel
+    assert not qubes_manager.shutdown_vm(vm, force=restart,
+                                         and_restart=restart)
+    assert 'sys-net' in mock_question.call_args.args[2]
+    assert user_shutdown not in app.actual_calls
+    assert vm_shutdown not in app.actual_calls
+
+    mock_question.return_value = QMessageBox.StandardButton.Yes
+    assert qubes_manager.shutdown_vm(vm, force=restart, and_restart=restart)
+    # the qube is not monitored (and offered to be killed) before its turn
+    mock_monitor.assert_not_called()
+    qtbot.waitUntil(lambda: vm_shutdown in app.actual_calls)
+    assert app.actual_calls.index(user_shutdown) \
+        < app.actual_calls.index(vm_shutdown)
+    qtbot.waitUntil(lambda: mock_monitor.call_count == 1)
+    mock_monitor.assert_called_once_with(vm, mock.ANY, restart, qubes_manager)
+    qtbot.waitUntil(lambda: not qubes_manager.threads_list)
+
+
+@mock.patch("PyQt6.QtWidgets.QMessageBox.question")
+def test_218_shutdownvm_block_device_user_halted(mock_question, qubes_manager):
+    app = qubes_manager.qubes_app
+    _attach_block_device(app, 'test-blue', 'test-red')
+    vm = app.domains['test-blue']
+    with mock.patch('qubesmanager.qube_manager.ShutdownVMThread'):
+        assert qubes_manager.shutdown_vm(vm)
+    mock_question.assert_not_called()
+
+
 @mock.patch("PyQt6.QtWidgets.QMessageBox.question",
             return_value=QMessageBox.StandardButton.Yes)
 def test_216_killvm(_mock_question, qubes_manager):
@@ -1624,6 +1678,30 @@ def test_604_shutdownvm_thread_error():
     thread = qube_manager.ShutdownVMThread(vm)
     thread.run()
 
+    assert thread.msg is not None
+
+
+def test_605_shutdownvm_thread_first():
+    calls = mock.Mock()
+    thread = qube_manager.ShutdownVMThread(
+        calls.vm, wait=True, first=[calls.user1, calls.user2])
+    calls.user1.shutdown.side_effect = exc.QubesVMNotStartedError('halted')
+    thread.run()
+    assert calls.mock_calls == [
+        mock.call.user1.shutdown(wait=True),
+        mock.call.user2.shutdown(wait=True),
+        mock.call.vm.shutdown(force=False, wait=True)]
+    assert thread.msg is None
+
+
+def test_606_shutdownvm_thread_first_error():
+    vm = mock.Mock(spec=['shutdown'])
+    user = mock.Mock(
+        spec=['shutdown'],
+        **{'shutdown.side_effect': exc.QubesException('Error')})
+    thread = qube_manager.ShutdownVMThread(vm, wait=True, first=[user])
+    thread.run()
+    vm.shutdown.assert_not_called()
     assert thread.msg is not None
 
 
