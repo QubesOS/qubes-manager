@@ -85,7 +85,8 @@ class BackupVMsWindow(ui_backupdlg.Ui_Backup, QtWidgets.QWizard):
         self.setupUi(self)
         utils.style_dialog_buttons(wizard=self)
 
-        self.setWindowFlags(self.windowFlags() |
+        self.setWindowFlags((self.windowFlags() & ~QtCore.Qt.WindowType.Dialog) |
+                            QtCore.Qt.WindowType.Window |
                             QtCore.Qt.WindowType.WindowMaximizeButtonHint |
                             QtCore.Qt.WindowType.WindowMinimizeButtonHint)
 
