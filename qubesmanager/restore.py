@@ -92,7 +92,8 @@ class RestoreVMsWindow(ui_restoredlg.Ui_Restore, QtWidgets.QWizard):
 
         self.qt_app = qt_app
         self.qubes_app = qubes_app
-        self.setWindowFlags(self.windowFlags() |
+        self.setWindowFlags((self.windowFlags() & ~QtCore.Qt.WindowType.Dialog) |
+                            QtCore.Qt.WindowType.Window |
                             QtCore.Qt.WindowType.WindowMaximizeButtonHint |
                             QtCore.Qt.WindowType.WindowMinimizeButtonHint)
 

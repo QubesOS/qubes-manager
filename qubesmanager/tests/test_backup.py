@@ -22,11 +22,11 @@ import unittest.mock
 from unittest import mock
 
 import pytest
-from PyQt6 import QtWidgets
+from PyQt6 import QtCore, QtWidgets
 from qubesadmin import exc
 from qubesadmin.tests.mock_app import MockAsyncDispatcher, MockQube, \
     VolumeInfo
-from qubesmanager import backup
+from qubesmanager import backup, restore
 
 
 DOM0_HOME_SIZE_CALL = ('dom0', 'admin.backup.Dom0HomeSize', None, None)
@@ -524,3 +524,16 @@ def test_103_backup_thread_error():
     thread.run()
 
     assert thread.msg is not None
+
+
+def test_104_backup_and_restore_window_flags(backup_dlg, qapp, test_qubes_app):
+    with unittest.mock.patch.object(
+            restore, "parse_args",
+            return_value=unittest.mock.Mock(log="INFO")):
+        restore_dlg = restore.RestoreVMsWindow(qapp, test_qubes_app)
+    for win in (backup_dlg, restore_dlg):
+        flags = win.windowFlags()
+        assert (flags & QtCore.Qt.WindowType.WindowType_Mask) == \
+            QtCore.Qt.WindowType.Window
+        assert flags & QtCore.Qt.WindowType.WindowMaximizeButtonHint
+        assert flags & QtCore.Qt.WindowType.WindowMinimizeButtonHint
